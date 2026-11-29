@@ -6,12 +6,12 @@
   <meta name="description" content="Tampa and Clearwater rooms are currently fully booked. View property photos and booking-status updates from Amazing Grace Home Living.">
   <meta name="theme-color" content="#080808">
   <title>Rooms in Tampa Bay | Amazing Grace Home Living</title>
-  <link rel="icon" href="/assets/logo.png">
+  <link rel="icon" href="/assets/home/site-icon.webp">
   <link rel="stylesheet" href="/listings/listings.css"><link rel="stylesheet" href="/src/brand.css">
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to rooms</a>
-<header class="site-header"><a class="brand-mark-link" href="/" aria-label="Amazing Grace Home Living homepage"><svg class="brand-horizontal" viewBox="15 910 1235 300" aria-hidden="true"><image href="/assets/brand-sheet.png" width="1280" height="1280"/></svg><svg class="brand-compact" viewBox="805 310 450 440" aria-hidden="true"><image href="/assets/brand-sheet.png" width="1280" height="1280"/></svg></a>
+<header class="site-header"><a class="brand-mark-link" href="/" aria-label="Amazing Grace Home Living homepage"><svg class="brand-horizontal" viewBox="15 910 1235 300" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg><svg class="brand-compact" viewBox="805 310 450 440" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg></a>
   <nav aria-label="Main navigation"><a href="/">Home</a><a href="/listings/" aria-current="page">Rooms</a><a href="/arcade/">Arcade</a><a href="/lms/">LMS</a><a href="/audio-library/">Library</a><a href="/src/blog.html">Blog</a></nav>
 </header>
 <main id="content">
@@ -30,6 +30,6 @@
 </article>
 </main>
 <footer><span>© <span id="year">2026</span> Amazing Grace Home Living</span><a href="/privacy/">Privacy policy</a><a href="/">Return home</a></footer>
-<dialog id="photo-viewer" aria-labelledby="photo-caption"><div class="viewer-toolbar"><p id="photo-caption"></p><button id="close-photo" aria-label="Close photo viewer">Close ✕</button></div><img id="full-photo" alt=""><div class="viewer-controls"><button id="previous-photo">← Previous</button><button id="next-photo">Next →</button></div></dialog>
+<dialog id="photo-viewer" aria-label="Property photo viewer"><div class="viewer-toolbar"><p id="photo-caption" role="status"></p><button id="close-photo" type="button" autofocus aria-label="Close photo viewer">Close ✕</button></div><img id="full-photo" alt=""><div class="viewer-controls"><button id="previous-photo" type="button">← Previous</button><button id="next-photo" type="button">Next →</button></div></dialog>
 <script type="module" src="/listings/gallery.js"></script><script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 </body></html>

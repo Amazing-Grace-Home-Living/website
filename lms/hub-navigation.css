@@ -1,0 +1,30 @@
+.learning-hub .skip-link {
+  position: absolute;
+  inset: 0 auto auto 1rem;
+  z-index: 5;
+  transform: translateY(-140%);
+  padding: .65rem 1rem;
+  background: #161612;
+  color: #fff7e6;
+}
+.learning-hub .skip-link:focus { transform: translateY(.5rem); }
+
+.learning-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .75rem;
+  margin: 0 0 1.25rem;
+  border: 1px solid #9a7b45;
+  border-radius: .75rem;
+  background: #171510;
+}
+.learning-section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .7rem;
+  color: #f3d591;
+}
+.learning-section-nav a:hover { color: #fff7e6; }
+.learning-hub .section-header [aria-current="page"] { color: #f3d591; }
