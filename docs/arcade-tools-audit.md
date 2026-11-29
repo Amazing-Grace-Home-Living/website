@@ -24,3 +24,7 @@ Scope: the production website source in `Amazing-Grace-Home-Living/website`, wit
 ## Boundaries and follow-up
 
 The source link audit does not validate build output, so keep the new browser download assertion. Host-side execution, LM Studio connectivity, signed-in cloud services, external downloads, and full completion of every campaign were not exercised. Rental content, credentials, Firebase rules, and the private Grace Remote companion are outside this change. Preserve Vercel as the production deployer and verify the deployed routes after merge.
+
+## Relay Patrol follow-up
+
+Completed rounds now retain their best score in browser storage. Saves accept only finite scores within the game's 3,000-point maximum; malformed data is ignored and failed writes show a session-only warning without interrupting gameplay. Escape pauses/resumes from the game board. Browser tests cover a real scored round, completed-round reload, corrupt data, blocked writes, and keyboard pause/resume. All six Relay Patrol/tools tests and the broader navigation suite passed (18 total). `npm run check` still passes all 146 tests, lint, repository audit, build and TypeScript.

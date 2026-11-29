@@ -4,6 +4,17 @@ const start = document.querySelector('#start');
 const pause = document.querySelector('#pause');
 const status = document.querySelector('#status');
 const score = document.querySelector('#score');
+const bestScore = document.querySelector('#best-score');
+const saveStatus = document.querySelector('#save-status');
+const BEST_KEY = 'amazing-grace-relay-patrol-best-v1';
+let best = 0;
+try {
+  const stored = Number(localStorage.getItem(BEST_KEY));
+  if (Number.isInteger(stored) && stored >= 0 && stored <= 3000 && stored % 100 === 0) best = stored;
+} catch {
+  saveStatus.textContent = 'Storage unavailable. Your best score lasts for this visit.';
+}
+bestScore.textContent = `Best completed round: ${best}`;
 const shipY = 366;
 const keys = { ArrowLeft: 'left', ArrowRight: 'right', Space: 'fire' };
 const heldKeys = new Set();
@@ -51,6 +62,12 @@ function clearControls() {
 }
 
 function finish(message) {
+  if (points > best) {
+    best = points;
+    bestScore.textContent = `Best completed round: ${best}`;
+    try { localStorage.setItem(BEST_KEY, String(best)); }
+    catch { saveStatus.textContent = 'Could not save your best score. It lasts for this visit.'; }
+  }
   running = false;
   cancelAnimationFrame(frameId);
   pause.hidden = true;
@@ -146,7 +163,7 @@ function pausePatrol() {
   pause.textContent = 'Resume patrol';
   status.textContent = 'Patrol paused. Resume when you are ready.';
 }
-pause.addEventListener('click', () => {
+function togglePause() {
   if (!running) return;
   if (!paused) return pausePatrol();
   clearControls();
@@ -156,6 +173,13 @@ pause.addEventListener('click', () => {
   status.textContent = `Wave ${wave} in progress.`;
   board.focus();
   frameId = requestAnimationFrame(frame);
+}
+pause.addEventListener('click', togglePause);
+board.addEventListener('keydown', event => {
+  if (running && event.key === 'Escape') {
+    event.preventDefault();
+    togglePause();
+  }
 });
 window.addEventListener('blur', pausePatrol);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pausePatrol(); });

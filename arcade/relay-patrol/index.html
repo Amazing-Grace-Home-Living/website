@@ -11,8 +11,10 @@
   <main class="patrol">
     <a href="/arcade/">← Arcade</a>
     <h1>Relay Patrol</h1>
-    <p id="controls">With the game board focused, use the arrow keys to move and hold Space to fire. Or use the Left, Fire, and Right buttons below. Switching tabs or windows pauses the patrol; choose Resume patrol to continue.</p>
+    <p id="controls">With the game board focused, use the arrow keys to move and hold Space to fire. Or use the Left, Fire, and Right buttons below. Switching tabs or windows pauses the patrol; choose Resume patrol to continue. Escape pauses or resumes while the board is focused. Completed-round best scores save in this browser.</p>
     <p id="score">Score 0 · Shields 3 · Wave 1</p>
+    <p id="best-score">Best completed round: 0</p>
+    <p id="save-status" role="status"></p>
     <canvas width="480" height="400" aria-label="Relay Patrol game board" aria-describedby="controls" tabindex="0"></canvas>
     <div class="patrol-controls" role="group" aria-label="Ship controls">
       <button type="button" data-control="left">Left</button>

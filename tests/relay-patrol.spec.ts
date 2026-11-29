@@ -93,3 +93,40 @@ test('arcade tools offer one extension download and the built ZIP is valid', asy
   expect(await page.locator('body').innerText()).not.toMatch(/Ã|Â|â€/);
   await expect(page.locator('a[href*="tealchime"]')).toHaveCount(0);
 });
+
+test('Relay Patrol saves a completed-round best and restores it after reload', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/arcade/relay-patrol/');
+  await page.getByRole('button', { name: 'Start patrol' }).click();
+  await page.keyboard.down('Space');
+  await page.clock.runFor(2500);
+  await page.keyboard.up('Space');
+  await expect(page.locator('#score')).not.toContainText('Score 0 ');
+  await page.clock.runFor(90_000);
+  await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
+  const best = await page.locator('#best-score').textContent();
+  expect(best).not.toBe('Best completed round: 0');
+  await page.reload();
+  await expect(page.locator('#best-score')).toHaveText(best!);
+});
+
+test('Relay Patrol ignores corrupt high scores and still plays with blocked storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('amazing-grace-relay-patrol-best-v1', 'Infinity');
+    Storage.prototype.setItem = () => { throw new DOMException('Full', 'QuotaExceededError'); };
+  });
+  await page.clock.install();
+  await page.goto('/arcade/relay-patrol/');
+  await expect(page.locator('#best-score')).toHaveText('Best completed round: 0');
+  await page.getByRole('button', { name: 'Start patrol' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Resume patrol' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Pause patrol' })).toBeVisible();
+  await page.keyboard.down('Space');
+  await page.clock.runFor(2500);
+  await page.keyboard.up('Space');
+  await page.clock.runFor(90_000);
+  await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
+  await expect(page.locator('#save-status')).toContainText('Could not save');
+});
