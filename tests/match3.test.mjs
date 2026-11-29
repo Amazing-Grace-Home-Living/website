@@ -15,7 +15,7 @@ test('the arcade links directly to playable modes and Intune', () => {
   assert.match(codeMatrix, /<title>Code Matrix.*Matrix of Conscience<\/title>/);
   assert.match(codeMatrix, /id="board"/);
   assert.match(codeMatrix, /src="\/src\/game\/ui.js"/);
-  for (const route of ['/src/game/tower-defense/index.html', '/arcade/code-matrix/', '/arcade/relay-patrol/', '/lms/microsoft-intune/mission/']) {
+  for (const route of ['/src/game/tower-defense/', '/code-matrix/', '/arcade/relay-patrol/', '/arcade/matrix-of-conscience/', '/lms/microsoft-intune/mission/']) {
     assert.ok(catalog.includes(`href="${route}"`), route);
   }
   assert.match(campaign, /href="\/code-matrix\/">Play Code Matrix/);
