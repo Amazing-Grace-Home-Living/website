@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 const pages = ['index.html','listings/index.html','src/blog.html','arcade/index.html','arcade/tools/index.html','lms/index.html','toolbox/index.html','audio-library/index.html','privacy/index.html','stories/index.html'];
+const optimizedPages = new Set(['index.html','listings/index.html','src/blog.html','lms/index.html','lms/microsoft-intune/index.html','audio-library/index.html']);
 test('primary public pages carry the same Amazing Grace site logo', () => {
- for (const path of pages) {
+ for (const path of new Set([...pages, ...optimizedPages])) {
   const html = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
-  const logoPath = path === 'index.html' ? '/assets/home/brand-sheet.webp' : '/assets/brand-sheet.png';
+  const logoPath = optimizedPages.has(path) ? '/assets/home/brand-sheet.webp' : '/assets/brand-sheet.png';
   assert.ok(html.includes(logoPath), path + ' missing logo asset');
   assert.ok(html.includes('aria-label="Amazing Grace Home Living homepage"'), path + ' missing accessible home link');
   assert.ok(!html.includes('AmazingGraceHomeLivingLogo.png'), path + ' uses retired logo path');
