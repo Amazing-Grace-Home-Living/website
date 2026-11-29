@@ -8,26 +8,29 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/src/game/learning/learning.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/src/game/learning/learning.css"></noscript>
 <link rel="stylesheet" href="/src/brand.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/src/brand.css"></noscript>
+<link rel="stylesheet" href="/lms/hub-navigation.css">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="learning-hub">
+<a class="skip-link" href="#learning-content">Skip to learning content</a>
 <header class="site-header section-header">
-<a class="logo" href="/" aria-label="Amazing Grace Home Living homepage"><svg class="brand-horizontal" viewBox="15 910 1235 300" aria-hidden="true"><image href="/assets/brand-sheet.png" width="1280" height="1280"/></svg><svg class="brand-compact" viewBox="805 310 450 440" aria-hidden="true"><image href="/assets/brand-sheet.png" width="1280" height="1280"/></svg></a>
+<a class="logo" href="/" aria-label="Amazing Grace Home Living homepage"><svg class="brand-horizontal" viewBox="15 910 1235 300" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg><svg class="brand-compact" viewBox="805 310 450 440" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg></a>
 <nav class="main-nav" aria-label="Primary Navigation">
 <a href="/">Home</a><a href="/listings/">Rooms</a><a href="/arcade/">Arcade</a>
-<a href="/lms/">LMS</a><a href="/audio-library/">Library</a>
+<a href="/lms/" aria-current="page">LMS</a><a href="/audio-library/">Library</a>
 <a href="/toolbox/">Tools</a><a href="/src/blog.html">Blog</a>
 </nav>
 <nav class="mobile-nav" aria-label="Mobile navigation">
 <a href="/listings/">Rooms</a>
-<a href="/lms/">LMS</a>
+<a href="/lms/" aria-current="page">LMS</a>
 <details class="mobile-menu">
 <summary aria-label="Open navigation menu">☰</summary>
 <div class="mobile-links">
 <a href="/">Home</a>
 <a href="/arcade/">Arcade</a>
 <a href="/audio-library/">Library</a>
+<a href="/src/blog.html">Blog</a>
 <a href="/lms/#ai-setup">LM Studio AI setup</a>
 <a href="/toolbox/">Nexus Toolbox</a>
 <a href="https://voiceofjesusministry.net" target="_blank" rel="noopener noreferrer">Voice of Jesus Ministry ↗</a>
@@ -39,7 +42,7 @@
 <a href="/privacy/">Privacy</a>
 </nav>
 </header>
-<main>
+<main id="learning-content" tabindex="-1">
 <arcade-profile></arcade-profile>
 <section class="hero">
 <div>
@@ -62,6 +65,10 @@
 <p>Sovereignty reflection is optional. Quizzes have no timers and allow retries.</p>
 </aside>
 </section>
+  <nav class="learning-section-nav" aria-label="On this learning page">
+    <a href="#learning">Lessons &amp; quizzes</a><a href="#missions">Defense stages</a><a href="#rpg">Story missions</a>
+    <a href="#endpoint-training">Intune training</a><a href="#ai-setup">AI setup</a><a href="#progress-tools">Save &amp; restore</a>
+  </nav>
   <section class="stats" aria-label="Campaign progress"><div><strong id="xp">0</strong><span>Completion XP</span></div><div><strong id="quiz-count">0 / 4</strong><span>Quizzes passed</span></div><div><strong id="mission-count">0 / 4</strong><span>Missions secured</span></div></section>
   <section id="endpoint-training" class="next-step" aria-labelledby="endpoint-training-title">
     <p class="eyebrow">PROFESSIONAL IT TRAINING / OPTIONAL PATHWAY</p>
