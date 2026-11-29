@@ -31,6 +31,16 @@ test('mobile menu reveals all important site sections', async ({ page }) => {
   await expect(menu.getByRole('link', { name: 'Blog' })).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Arcade' })).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Nexus Toolbox' })).toBeVisible();
+  const aboutLink = menu.getByRole('link', { name: 'About Us' });
+  await aboutLink.focus();
+  await page.keyboard.press('Escape');
+  await expect(aboutLink).toBeHidden();
+  await expect(toggle).toBeFocused();
+  await page.keyboard.press('Enter');
+  await aboutLink.click();
+  await expect(aboutLink).toBeHidden();
+  await expect(page.locator('#about')).toBeFocused();
+  await expect(page).toHaveURL(/#about$/);
 });
 
 for (const route of ['/arcade/', '/lms/', '/audio-library/', '/toolbox/']) {
