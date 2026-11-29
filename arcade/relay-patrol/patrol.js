@@ -1,8 +1,20 @@
 const board = document.querySelector('canvas');
 const context = board.getContext('2d');
 const start = document.querySelector('#start');
+const pause = document.querySelector('#pause');
 const status = document.querySelector('#status');
 const score = document.querySelector('#score');
+const bestScore = document.querySelector('#best-score');
+const saveStatus = document.querySelector('#save-status');
+const BEST_KEY = 'amazing-grace-relay-patrol-best-v1';
+let best = 0;
+try {
+  const stored = Number(localStorage.getItem(BEST_KEY));
+  if (Number.isInteger(stored) && stored >= 0 && stored <= 3000 && stored % 100 === 0) best = stored;
+} catch {
+  saveStatus.textContent = 'Storage unavailable. Your best score lasts for this visit.';
+}
+bestScore.textContent = `Best completed round: ${best}`;
 const shipY = 366;
 const keys = { ArrowLeft: 'left', ArrowRight: 'right', Space: 'fire' };
 const heldKeys = new Set();
@@ -18,6 +30,8 @@ let drones = [];
 let shots = [];
 let running = false;
 let lastFrame = 0;
+let frameId = 0;
+let paused = false;
 
 function draw() {
   context.fillStyle = '#101826';
@@ -48,7 +62,15 @@ function clearControls() {
 }
 
 function finish(message) {
+  if (points > best) {
+    best = points;
+    bestScore.textContent = `Best completed round: ${best}`;
+    try { localStorage.setItem(BEST_KEY, String(best)); }
+    catch { saveStatus.textContent = 'Could not save your best score. It lasts for this visit.'; }
+  }
   running = false;
+  cancelAnimationFrame(frameId);
+  pause.hidden = true;
   clearControls();
   status.textContent = message;
   start.hidden = false;
@@ -100,11 +122,11 @@ function update(dt) {
 }
 
 function frame(timestamp) {
-  if (!running) return;
+  if (!running || paused) return;
   update(Math.min(0.05, (timestamp - (lastFrame || timestamp)) / 1000));
   lastFrame = timestamp;
   draw();
-  if (running) requestAnimationFrame(frame);
+  if (running && !paused) frameId = requestAnimationFrame(frame);
 }
 
 start.addEventListener('click', () => {
@@ -120,20 +142,50 @@ start.addEventListener('click', () => {
   status.textContent = 'Wave 1 incoming.';
   start.hidden = true;
   running = true;
+  paused = false;
+  pause.hidden = false;
+  pause.textContent = "Pause patrol";
   board.focus();
-  requestAnimationFrame(frame);
+  frameId = requestAnimationFrame(frame);
 });
 board.addEventListener('keydown', event => {
-  if (!running || !Object.hasOwn(keys, event.code)) return;
+  if (!running || paused || !Object.hasOwn(keys, event.code)) return;
   event.preventDefault();
   heldKeys.add(keys[event.code]);
 });
 board.addEventListener('keyup', event => heldKeys.delete(keys[event.code]));
 board.addEventListener('blur', () => heldKeys.clear());
-window.addEventListener('blur', clearControls);
+function pausePatrol() {
+  clearControls();
+  if (!running || paused) return;
+  paused = true;
+  cancelAnimationFrame(frameId);
+  pause.textContent = 'Resume patrol';
+  status.textContent = 'Patrol paused. Resume when you are ready.';
+}
+function togglePause() {
+  if (!running) return;
+  if (!paused) return pausePatrol();
+  clearControls();
+  paused = false;
+  lastFrame = 0;
+  pause.textContent = 'Pause patrol';
+  status.textContent = `Wave ${wave} in progress.`;
+  board.focus();
+  frameId = requestAnimationFrame(frame);
+}
+pause.addEventListener('click', togglePause);
+board.addEventListener('keydown', event => {
+  if (running && event.key === 'Escape') {
+    event.preventDefault();
+    togglePause();
+  }
+});
+window.addEventListener('blur', pausePatrol);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pausePatrol(); });
 for (const button of document.querySelectorAll('[data-control]')) {
   button.addEventListener('keydown', event => {
-    if (!running || (event.code !== 'Space' && event.code !== 'Enter')) return;
+    if (!running || paused || (event.code !== 'Space' && event.code !== 'Enter')) return;
     event.preventDefault();
     heldKeys.add(button.dataset.control);
   });
@@ -142,7 +194,7 @@ for (const button of document.querySelectorAll('[data-control]')) {
   });
   button.addEventListener('blur', () => heldKeys.delete(button.dataset.control));
   button.addEventListener('pointerdown', event => {
-    if (!running || event.button !== 0) return;
+    if (!running || paused || event.button !== 0) return;
     button.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, button.dataset.control);
   });
