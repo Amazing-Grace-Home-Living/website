@@ -19,6 +19,6 @@
     "@playwright/test": "^1.45.0",
     "@testing-library/react": "^14.0.0",
     "happy-dom": "^21.0.4",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   }
 }
