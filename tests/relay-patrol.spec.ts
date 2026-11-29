@@ -53,3 +53,43 @@ test('Relay Patrol stops held keyboard and pointer movement after focus or input
   await page.clock.runFor(128);
   expect(await shipX()).toBeCloseTo(afterRelease, 0);
 });
+
+test('Relay Patrol pauses without losing shields or continuing animation in another window', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/arcade/relay-patrol/');
+  await page.evaluate(() => {
+    const draw = CanvasRenderingContext2D.prototype.fillRect;
+    (window as any).patrolDraws = 0;
+    CanvasRenderingContext2D.prototype.fillRect = function (...args: Parameters<typeof draw>) {
+      (window as any).patrolDraws++;
+      return draw.apply(this, args);
+    };
+  });
+  await page.getByRole('button', { name: 'Start patrol' }).click();
+  await page.keyboard.down('ArrowRight');
+  await page.clock.runFor(128);
+  await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect(page.getByRole('button', { name: 'Resume patrol' })).toBeVisible();
+  const before = await page.locator('#score').textContent();
+  const draws = await page.evaluate(() => (window as any).patrolDraws);
+  await page.clock.runFor(60_000);
+  await expect(page.locator('#score')).toHaveText(before!);
+  expect(await page.evaluate(() => (window as any).patrolDraws)).toBe(draws);
+  await page.keyboard.up('ArrowRight');
+  await page.getByRole('button', { name: 'Resume patrol' }).click();
+  await expect(page.locator('canvas')).toBeFocused();
+  await page.clock.runFor(128);
+  expect(await page.evaluate(() => (window as any).patrolDraws)).toBeGreaterThan(draws);
+  await expect(page.locator('#score')).toHaveText(before!);
+});
+
+test('arcade tools offer one extension download and the built ZIP is valid', async ({ page }) => {
+  await page.goto('/arcade/tools/');
+  await expect(page.getByRole('heading', { name: 'Nexus Toolbox Extension (Chrome)' })).toHaveCount(1);
+  const response = await page.request.get('/downloads/NexusToolboxExtension.zip');
+  expect(response.status()).toBe(200);
+  expect((await response.body()).subarray(0, 2).toString()).toBe('PK');
+  await page.goto('/toolbox/');
+  expect(await page.locator('body').innerText()).not.toMatch(/Ã|Â|â€/);
+  await expect(page.locator('a[href*="tealchime"]')).toHaveCount(0);
+});

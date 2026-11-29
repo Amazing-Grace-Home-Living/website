@@ -11,7 +11,7 @@
   <main class="patrol">
     <a href="/arcade/">← Arcade</a>
     <h1>Relay Patrol</h1>
-    <p id="controls">With the game board focused, use the arrow keys to move and hold Space to fire. Or use the Left, Fire, and Right buttons below.</p>
+    <p id="controls">With the game board focused, use the arrow keys to move and hold Space to fire. Or use the Left, Fire, and Right buttons below. Switching tabs or windows pauses the patrol; choose Resume patrol to continue.</p>
     <p id="score">Score 0 · Shields 3 · Wave 1</p>
     <canvas width="480" height="400" aria-label="Relay Patrol game board" aria-describedby="controls" tabindex="0"></canvas>
     <div class="patrol-controls" role="group" aria-label="Ship controls">
@@ -19,6 +19,7 @@
       <button type="button" data-control="fire">Fire</button>
       <button type="button" data-control="right">Right</button>
     </div>
+    <button id="pause" type="button" hidden>Pause patrol</button>
     <p id="status" role="status">Protect the relay through three waves.</p>
     <button id="start" class="primary" type="button" disabled>Start patrol</button>
   </main>
