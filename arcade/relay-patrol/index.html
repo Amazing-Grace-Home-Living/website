@@ -12,6 +12,12 @@
     <a href="/arcade/">← Arcade</a>
     <h1>Relay Patrol</h1>
     <p id="controls">With the game board focused, use the arrow keys to move and hold Space to fire. Or use the Left, Fire, and Right buttons below. Switching tabs or windows pauses the patrol; choose Resume patrol to continue. Escape pauses or resumes while the board is focused. Completed-round best scores save in this browser.</p>
+    <label for="patrol-mode">Patrol mode</label>
+    <select id="patrol-mode" aria-describedby="patrol-modes">
+      <option value="standard">Standard · 3 waves</option>
+      <option value="challenge">Challenge · 4 waves</option>
+    </select>
+    <p id="patrol-modes">Challenge has faster drones and two shields. Each mode has its own best score.</p>
     <p id="score">Score 0 · Shields 3 · Wave 1</p>
     <p id="best-score">Best completed round: 0</p>
     <p id="save-status" role="status"></p>
