@@ -1,26 +1,38 @@
-name: Deploy & Firebase Hosting
+name: GitHub Pages and Firebase Hosting (manual)
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
   contents: write
-  id-token: write   # needed for Firebase token if using GCP auth
+
+concurrency:
+  group: manual-pages-firebase-deploy
+  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     name: Build & Deploy (GitHub Pages + Firebase)
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
+      - name: Verify Firebase deployment settings
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -z "$FIREBASE_TOKEN" ] || [ -z "$FIREBASE_PROJECT_ID" ]; then
+            echo "::error::Configure FIREBASE_TOKEN and FIREBASE_PROJECT_ID before running this workflow."
+            exit 1
+          fi
+
       # Checkout repo
       - uses: actions/checkout@v4
 
       # Setup Node
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       # Install deps
@@ -33,15 +45,14 @@ jobs:
 
       # ----- GitHub Pages Deploy (existing) -----
       - name: Deploy to GitHub Pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git config --global user.name "github-actions[bot]"
-          git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
 
           WORK=$(mktemp -d)
-          if git rev-parse --verify origin/gh-pages > /dev/null 2>&1; then
+          pages_ref=$(git ls-remote --heads origin refs/heads/gh-pages)
+          if [ -n "$pages_ref" ]; then
+            git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
             git worktree add --detach "$WORK" origin/gh-pages
           else
             git worktree add --orphan -b gh-pages "$WORK"
@@ -49,6 +60,7 @@ jobs:
           fi
 
           rsync -a --delete --exclude='.git' --exclude='pr-*/' dist/ "$WORK/"
+          touch "$WORK/.nojekyll"
           cd "$WORK"
           git add -A
           if ! git diff --staged --quiet; then
