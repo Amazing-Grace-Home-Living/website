@@ -6,15 +6,39 @@ const status = document.querySelector('#status');
 const score = document.querySelector('#score');
 const bestScore = document.querySelector('#best-score');
 const saveStatus = document.querySelector('#save-status');
-const BEST_KEY = 'amazing-grace-relay-patrol-best-v1';
-let best = 0;
-try {
-  const stored = Number(localStorage.getItem(BEST_KEY));
-  if (Number.isInteger(stored) && stored >= 0 && stored <= 3000 && stored % 100 === 0) best = stored;
-} catch {
-  saveStatus.textContent = 'Storage unavailable. Your best score lasts for this visit.';
+const modeSelect = document.querySelector('#patrol-mode');
+const modes = {
+  standard: { waves: 3, shields: 3, pace: 1, key: 'amazing-grace-relay-patrol-best-v1' },
+  challenge: { waves: 4, shields: 2, pace: 1.2, key: 'amazing-grace-relay-patrol-challenge-best-v1' }
+};
+let mode = modes.standard;
+const sessionBests = new Map();
+
+function readBest() {
+  const session = sessionBests.get(mode.key) ?? 0;
+  try {
+    const stored = Number(localStorage.getItem(mode.key));
+    const max = 100 * mode.waves * (7 + mode.waves);
+    return Number.isInteger(stored) && stored >= 0 && stored <= max && stored % 100 === 0
+      ? Math.max(stored, session)
+      : session;
+  } catch {
+    saveStatus.textContent = 'Storage unavailable. Your best score lasts for this visit.';
+    return session;
+  }
 }
-bestScore.textContent = `Best completed round: ${best}`;
+
+function showBest(best) {
+  bestScore.textContent = `Best completed round: ${best}`;
+}
+
+function selectMode() {
+  mode = modes[modeSelect.value] ?? modes.standard;
+  saveStatus.textContent = '';
+  showBest(readBest());
+  score.textContent = `Score 0 · Shields ${mode.shields} · Wave 1`;
+  status.textContent = `Protect the relay through ${mode.waves === 3 ? 'three' : 'four'} waves.`;
+}
 const shipY = 366;
 const keys = { ArrowLeft: 'left', ArrowRight: 'right', Space: 'fire' };
 const heldKeys = new Set();
@@ -62,12 +86,14 @@ function clearControls() {
 }
 
 function finish(message) {
-  if (points > best) {
-    best = points;
-    bestScore.textContent = `Best completed round: ${best}`;
-    try { localStorage.setItem(BEST_KEY, String(best)); }
+  const best = Math.max(points, readBest());
+  if (points === best && points > 0) {
+    sessionBests.set(mode.key, best);
+    try { localStorage.setItem(mode.key, String(best)); }
     catch { saveStatus.textContent = 'Could not save your best score. It lasts for this visit.'; }
   }
+  showBest(best);
+  modeSelect.disabled = false;
   running = false;
   cancelAnimationFrame(frameId);
   pause.hidden = true;
@@ -88,12 +114,12 @@ function update(dt) {
   }
   time += dt;
   const total = 6 + wave * 2;
-  if (spawned < total && time >= spawned * (1.25 - wave * 0.15)) {
+  if (spawned < total && time >= spawned * (1.25 - wave * 0.15) / mode.pace) {
     const lanes = [240, 160, 320, 80, 400];
     drones.push({ x: lanes[spawned++ % lanes.length], y: -12 });
   }
   for (const shot of shots) shot.y -= 410 * dt;
-  for (const drone of drones) drone.y += (42 + 16 * wave) * dt;
+  for (const drone of drones) drone.y += (42 + 16 * wave) * mode.pace * dt;
   for (const drone of drones) {
     const hit = shots.findIndex(shot => Math.abs(shot.x - drone.x) < 19 && Math.abs(shot.y - drone.y) < 12);
     if (hit !== -1) {
@@ -109,7 +135,7 @@ function update(dt) {
   drones = drones.filter(drone => !drone.removed);
   if (shields === 0) finish('The relay fell. Try again.');
   else if (spawned === total && drones.length === 0) {
-    if (wave === 3) finish('Relay defended. You cleared all three waves.');
+    if (wave === mode.waves) finish(`Relay defended. You cleared all ${mode.waves} waves.`);
     else {
       wave++;
       spawned = 0;
@@ -129,11 +155,14 @@ function frame(timestamp) {
   if (running && !paused) frameId = requestAnimationFrame(frame);
 }
 
+modeSelect.addEventListener('change', selectMode);
+
 start.addEventListener('click', () => {
   if (running) return;
   clearControls();
   ship = 240;
-  shields = 3;
+  shields = mode.shields;
+  modeSelect.disabled = true;
   points = 0;
   wave = 1;
   time = cooldown = spawned = lastFrame = 0;
@@ -202,6 +231,7 @@ for (const button of document.querySelectorAll('[data-control]')) {
     button.addEventListener(eventName, event => pointers.delete(event.pointerId));
   }
 }
+selectMode();
 draw();
 
 start.disabled = false;

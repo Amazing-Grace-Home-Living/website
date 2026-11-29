@@ -130,3 +130,25 @@ test('Relay Patrol ignores corrupt high scores and still plays with blocked stor
   await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
   await expect(page.locator('#save-status')).toContainText('Could not save');
 });
+
+test('Relay Patrol challenge has its own score and locks its mode during a round', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('amazing-grace-relay-patrol-best-v1', '1100');
+    localStorage.setItem('amazing-grace-relay-patrol-challenge-best-v1', '4400');
+  });
+  await page.clock.install();
+  await page.goto('/arcade/relay-patrol/');
+  const mode = page.getByLabel('Patrol mode');
+  await expect(page.locator('#best-score')).toContainText('1100');
+  await mode.selectOption('challenge');
+  await expect(page.locator('#best-score')).toContainText('4400');
+  await expect(page.locator('#score')).toContainText('Shields 2');
+  await page.getByRole('button', { name: 'Start patrol' }).click();
+  await expect(mode).toBeDisabled();
+  await page.clock.runFor(30_000);
+  await expect(page.getByRole('button', { name: 'Play again' })).toBeVisible();
+  await expect(mode).toBeEnabled();
+  await mode.selectOption('standard');
+  await expect(page.locator('#score')).toContainText('Shields 3');
+  await expect(page.locator('#best-score')).toContainText('1100');
+});
