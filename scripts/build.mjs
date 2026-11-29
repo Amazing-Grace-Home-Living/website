@@ -28,6 +28,7 @@ for (const name of await readdir('dist/assets/Clearwater')) {
 
 // Keep the canonical profile URL and the original nested route available.
 await cp('dist/profile/nicholai', 'dist/nicholai', { recursive: true });
+await cp('public/downloads', 'dist/downloads', { recursive: true });
 await cp('public/downloads/NexusToolboxExtension.zip', 'dist/nexus-toolbox.zip');
 
 // Generate galleries only inside dist; building must not rewrite tracked source files.
