@@ -42,8 +42,14 @@ function draw() {
   }
 }
 
+function clearControls() {
+  heldKeys.clear();
+  pointers.clear();
+}
+
 function finish(message) {
   running = false;
+  clearControls();
   status.textContent = message;
   start.hidden = false;
   start.textContent = 'Play again';
@@ -102,6 +108,8 @@ function frame(timestamp) {
 }
 
 start.addEventListener('click', () => {
+  if (running) return;
+  clearControls();
   ship = 240;
   shields = 3;
   points = 0;
@@ -115,26 +123,32 @@ start.addEventListener('click', () => {
   board.focus();
   requestAnimationFrame(frame);
 });
-window.addEventListener('keydown', event => {
-  if (!running || !Object.hasOwn(keys, event.code) || event.target.closest('a, button')) return;
+board.addEventListener('keydown', event => {
+  if (!running || !Object.hasOwn(keys, event.code)) return;
   event.preventDefault();
   heldKeys.add(keys[event.code]);
 });
-window.addEventListener('keyup', event => heldKeys.delete(keys[event.code]));
-window.addEventListener('blur', () => { heldKeys.clear(); pointers.clear(); });
+board.addEventListener('keyup', event => heldKeys.delete(keys[event.code]));
+board.addEventListener('blur', () => heldKeys.clear());
+window.addEventListener('blur', clearControls);
 for (const button of document.querySelectorAll('[data-control]')) {
   button.addEventListener('keydown', event => {
-    if (event.code === 'Space' || event.code === 'Enter') heldKeys.add(button.dataset.control);
+    if (!running || (event.code !== 'Space' && event.code !== 'Enter')) return;
+    event.preventDefault();
+    heldKeys.add(button.dataset.control);
   });
   button.addEventListener('keyup', event => {
     if (event.code === 'Space' || event.code === 'Enter') heldKeys.delete(button.dataset.control);
   });
   button.addEventListener('blur', () => heldKeys.delete(button.dataset.control));
   button.addEventListener('pointerdown', event => {
+    if (!running || event.button !== 0) return;
     button.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, button.dataset.control);
   });
-  button.addEventListener('lostpointercapture', event => pointers.delete(event.pointerId));
+  for (const eventName of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    button.addEventListener(eventName, event => pointers.delete(event.pointerId));
+  }
 }
 draw();
 
