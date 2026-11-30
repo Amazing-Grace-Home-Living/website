@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-const workspacePath = process.env.WORKSPACE_PATH || '/workspace/index.html';
+const workspacePath = process.env.WORKSPACE_PATH || '/workspace/';
 const directoryPath = process.env.WORKSPACE_DIRECTORY || '/toolbox/';
 
 test('workspace keeps notes, analyzes them, and preserves JSON numbers', async ({ page }) => {
@@ -79,8 +79,8 @@ test('another tab does not overwrite an unsaved draft silently', async ({ page, 
 test('the tools directory opens the shared workspace', async ({ page }) => {
   await page.goto(directoryPath);
   const link = page.getByRole('link', { name: /Browser Workspace/ }).first();
-  await expect(link).toHaveAttribute('href', '/workspace/index.html');
+  await expect(link).toHaveAttribute('href', '/workspace/');
   await link.click();
-  await expect(page).toHaveURL(/\/workspace\/index\.html$/);
+  await expect(page).toHaveURL(/\/workspace\/?$/);
   await expect(page.getByRole('heading', { name: 'Think, write, and build.' })).toBeVisible();
 });
