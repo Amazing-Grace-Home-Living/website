@@ -4,11 +4,10 @@ const skip = new Set(['node_modules', '.git', 'dist', 'artifacts', 'services', '
 const files = [];
 async function walk(dir) { for (const entry of await readdir(dir, { withFileTypes: true })) { if (skip.has(entry.name)) continue; const file = join(dir, entry.name); if (entry.isDirectory()) await walk(file); else if (entry.name.endsWith('.html')) files.push(file); } }
 async function exists(file) { try { await access(file); return true; } catch { return false; } }
-await walk('arcade');
-await walk('lms');
-await walk('src');
-await walk('toolbox');
-files.push('index.html');
+for (const directory of ['arcade', 'lms', 'src', 'toolbox', 'stories', 'listings', 'audio-library', 'privacy', 'profile', 'workspace', 'code-matrix']) {
+  await walk(directory);
+}
+files.push('index.html', 'matrix_of_consciousness_match_3_game.html', 'CONNECTION-GUIDE.html');
 // These URLs are created from tracked templates by npm run build.
 const generatedPaths = new Map([['/auth.js', 'public/auth.template.js']]);
 const missing = new Map();
