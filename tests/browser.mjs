@@ -1,12 +1,21 @@
 import { chromium } from '@playwright/test';
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const server = spawn(process.execPath, ['scripts/serve.mjs', process.env.SITE_ROOT || 'dist'], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PORT: '4174' } });
 let browser;
 try {
   await new Promise((resolve, reject) => { server.stdout.once('data', resolve); server.once('error', reject); server.once('exit', code => reject(new Error(`Server exited ${code}`))); });
-  browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  const browserCandidates = [
+    process.env.CHROME_PATH,
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  ].filter(Boolean);
+  const executablePath = browserCandidates.find(candidate => existsSync(candidate));
+  browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), headless: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 } });
   await page.addInitScript(() => { let seed = 123456; Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296); });
   const errors = []; page.on('pageerror', error => errors.push(error.message));
@@ -20,8 +29,8 @@ try {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto('http://127.0.0.1:4174/toolbox/');
-  assert.equal(await page.locator('.toolbox-header .toolbox-link').getAttribute('href'), 'https://grace-remote-console.tealchime41.chatgpt.site/');
-  assert.equal(await page.locator('.toolbox-note .primary').getAttribute('href'), 'https://grace-remote-console.tealchime41.chatgpt.site/companion.zip');
+  assert.equal(await page.getByRole('link', { name: /Setup Assistant/ }).getAttribute('href'), 'https://grace-remote-console.gulfnexus.chatgpt.site/');
+  assert.equal(await page.getByRole('link', { name: /Download companion/ }).getAttribute('href'), 'https://grace-remote-console.gulfnexus.chatgpt.site/companion.zip');
   // The campaign puzzle now has its own route; the home page is Home Living.
   await page.goto('http://127.0.0.1:4174/arcade/code-matrix/');
   await page.waitForFunction(() => document.querySelectorAll('.tile').length === 49);
@@ -73,7 +82,7 @@ try {
   await page.reload(); await page.locator('#hint').click();
   pair = await page.locator('.hinted').evaluateAll(t => t.map(x => x.dataset.index));
   await page.locator(`[data-index="${pair[0]}"]`).click(); await page.locator(`[data-index="${pair[1]}"]`).click();
-  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('All five Code Matrix levels complete'));
+  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('Code Matrix level complete'));
   assert.match(await page.locator('#badges').textContent(), /Seven Stars champion · earned/);
   // Restore a known dead board and verify automatic recovery without a penalty.
   await page.evaluate(async () => {
@@ -115,15 +124,21 @@ try {
   assert.match(download.suggestedFilename(), /\.mp3$/); await download.cancel();
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await page.goto('http://127.0.0.1:4174/listings/');
-  assert.equal(await page.locator('.listing').count(), 1);
-  assert.equal(await page.locator('#clearwater').count(), 0);
-  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /\$850\/month/);
+  assert.equal(await page.locator('.listing').count(), 2);
+  assert.equal(await page.locator('#clearwater').count(), 1);
+  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /currently fully booked/i);
+  assert.match(await page.locator('#tampa .booking-status').textContent(), /Booked for the next three months/);
+  assert.match(await page.locator('#clearwater .booking-status').textContent(), /fully booked/i);
+  assert.equal(await page.locator('.listing a[href*="pid="]').count(), 0);
+  assert.equal(await page.locator('.jump a[href="#tampa"]').count(), 1);
+  assert.equal(await page.locator('.jump a[href="#clearwater"]').count(), 1);
+  assert.ok(await page.locator('#tampa .gallery-section').count() >= 1);
+  assert.equal(await page.locator('#clearwater-gallery').count(), 1);
   const galleryPhotos = await (await page.request.get('http://127.0.0.1:4174/listings/tampa-gallery.json')).json();
   assert.ok(galleryPhotos.length > 0);
   assert.equal(await page.locator('#tampa .gallery-photo').count(), galleryPhotos.length);
   assert.ok((await page.locator('#tampa .gallery-title').textContent()).includes(`${galleryPhotos.length} photos`));
-  assert.equal(await page.locator('#tampa .price').innerText(), '$850\n/ month · all utilities included');
-  assert.match(await page.locator('#tampa a.button').getAttribute('href'), /pid=abd149d4-fc46-491d-85c0-ff322d56decb$/);
+  assert.equal(await page.locator('#tampa .price').innerText(), '$850\n/ month · previously advertised rate · utilities included');
   await page.locator('.gallery-photo').first().click();
   assert.ok(await page.locator('#photo-viewer').evaluate(d => d.open));
   await page.waitForFunction(() => document.querySelector('#full-photo').naturalWidth > 0);
@@ -138,7 +153,11 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: 'artifacts/listings-desktop.png', fullPage: true });
   for (const href of await page.locator('.gallery-photo').evaluateAll(a => a.map(x => x.href))) {
-    const response = await page.request.get(href); assert.equal(response.status(), 200); assert.equal(response.headers()['content-type'], 'image/jpeg');
+    const response = await page.request.get(href); assert.equal(response.status(), 200);
+    const extension = new URL(href).pathname.split('.').at(-1).toLowerCase();
+    const contentTypes = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+    assert.ok(contentTypes[extension], `Unexpected gallery image extension: ${extension}`);
+    assert.equal(response.headers()['content-type'], contentTypes[extension]);
   }
   assert.deepEqual(errors, []);
   console.log('Browser checks passed: render, hint, swap, cascade, invalid swap, save/reload, keyboard, level progression, mobile layout, swipes, restart, campaign completion, dead-board recovery, corrupt-save recovery; no console/network errors.');

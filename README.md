@@ -17,8 +17,8 @@ The build creates `dist/`. It copies only the public site; **do not** expose the
 ## Quality checks
 
 ```bash
-npm run check           # ESLint, Node unit tests, static build, TypeScript
-npm run audit:links     # Internal links in the source
+npm run check           # Repository/link audits, ESLint, Node tests, build, TypeScript
+npm run audit:links     # Local HTML links and assets across public site routes
 npx playwright install chromium
 npx playwright test     # Homepage + mobile browser checks
 npm run test:browser    # Additional website smoke checks (requires local browser)
