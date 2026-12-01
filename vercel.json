@@ -4,8 +4,9 @@
   "outputDirectory": "dist",
   "framework": null,
   "redirects": [
-    { "source": "/profile", "destination": "/nicholai/", "permanent": true },
-    { "source": "/profile/", "destination": "/nicholai/", "permanent": true },
-    { "source": "/nicholai", "destination": "/nicholai/", "permanent": true }
+    { "source": "/profile", "destination": "https://nicholai.online/", "permanent": true },
+    { "source": "/profile/", "destination": "https://nicholai.online/", "permanent": true },
+    { "source": "/nicholai", "destination": "https://nicholai.online/", "permanent": true },
+    { "source": "/nicholai/", "destination": "https://nicholai.online/", "permanent": true }
   ]
 }
