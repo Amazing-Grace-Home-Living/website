@@ -10,10 +10,11 @@ function show(next) {
  caption.textContent = `${city} · ${index + 1} of ${activeLinks.length}`;
 }
 for (const link of links) link.addEventListener('click', event => {
+ if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
  event.preventDefault(); opener = link;
  const section = link.closest('.gallery-section'); city = section.dataset.city;
  activeLinks = [...section.querySelectorAll('[data-photo]')];
- show(Number(link.dataset.photo)); viewer.showModal();
+ show(activeLinks.indexOf(link)); viewer.showModal();
 });
 document.getElementById('close-photo').addEventListener('click', () => viewer.close());
 document.getElementById('previous-photo').addEventListener('click', () => show(index - 1));
