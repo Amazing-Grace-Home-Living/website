@@ -36,7 +36,7 @@ try {
   await fresh.route('**/*', localRequests);
   fresh.on('pageerror', error => errors.push(error.message));
   await fresh.goto(`${origin}/arcade/`);
-  await fresh.getByRole('link', { name: 'Play match-3' }).click();
+  await fresh.getByRole('link', { name: 'Play Code Matrix' }).click();
   await fresh.waitForSelector('#board .tile');
   await fresh.locator('#choose-level').selectOption('5');
   assert.match(await fresh.locator('#level-title').textContent(), /Level 5 of 5/);
