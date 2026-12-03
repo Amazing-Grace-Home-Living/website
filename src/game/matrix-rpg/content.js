@@ -10,11 +10,11 @@ export const RUNES = [
 ];
 export const CHAPTERS = [
   { id: 'garden', title: 'The Echo Gardens', subtitle: 'Notice. Remember. Connect.', symbol: '❧', color: '#a9e2ae', milestone: 'rpg-garden', relic: 'Echo Prism',
-    intro: 'The Matrix has gone quiet. Its gardens still glow, but the bridges between its communities are fading. Ada, the keeper of echoes, asks you to recover the first signal.', quests: ['echo-trail', 'pattern-gate', 'garden-council', 'root-guardian'] },
+    intro: 'The Chorus Electra and her neighbors opened has grown into a network of communities. Now its signals are fading. Ada, the keeper of echoes, asks you to restore the gardens’ first connection without taking it away from the people who share it.', quests: ['echo-trail', 'pattern-gate', 'garden-council', 'root-guardian'] },
   { id: 'commons', title: 'The Lantern Commons', subtitle: 'Plan. Question. Collaborate.', symbol: '◇', color: '#83d9ec', milestone: 'rpg-commons', relic: 'Wayfinder Lantern',
     intro: 'Your signal reaches a town of floating bridges. Iona needs a safe supply route, while Pip is investigating a rumor about the power station. Every useful answer begins with a better question.', quests: ['bridge-run', 'supply-ledger', 'commons-council', 'mist-guardian'] },
   { id: 'archive', title: 'The Living Archive', subtitle: 'Reflect. Adapt. Rebuild.', symbol: '✦', color: '#d6b3f4', milestone: 'rpg-archive', relic: 'Conscience Compass',
-    intro: 'Three signals converge at the Archive. The final guardian does not need to be destroyed: it needs a reason to trust the communities beyond its walls. Bring your skills, your evidence, and the choices you made.', quests: ['mirror-echo', 'archive-run', 'archive-council', 'core-guardian'] },
+    intro: 'Three signals converge at the Archive, where Ella’s records recall a city that learned to question its own systems. The final guardian does not need to be destroyed: it needs a reason to trust the communities beyond its walls. Bring your skills, evidence, and choices.', quests: ['mirror-echo', 'archive-run', 'archive-council', 'core-guardian'] },
 ];
 const q = (prompt, options, answer, explanation, hint) => ({ prompt, options, answer, explanation, hint });
 export const QUESTS = [

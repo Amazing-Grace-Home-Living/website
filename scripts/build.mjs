@@ -9,10 +9,10 @@ if (dirname(output) !== process.cwd()) throw new Error('Build output must remain
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-for (const path of ['index.html', 'src', 'arcade', 'code-matrix', 'lms', 'stories', 'audio-library', 'assets', 'listings', 'profile', 'toolbox', 'privacy']) {
+for (const path of ['index.html', 'src', 'arcade', 'code-matrix', 'lms', 'stories', 'audio-library', 'assets', 'listings', 'profile', 'toolbox', 'workspace', 'privacy']) {
   await cp(path, `dist/${path}`, {
     recursive: true,
-    filter: source => !basename(source).startsWith('.') && basename(source).toLowerCase() !== 'desktop.ini',
+    filter: source => !basename(source).startsWith('.') && basename(source).toLowerCase() !== 'desktop.ini' && basename(source) !== 'node_modules',
   });
 }
 
@@ -26,8 +26,9 @@ for (const name of await readdir('dist/assets/Clearwater')) {
   }
 }
 
-// Keep the canonical profile URL and the original nested route available.
-await cp('dist/profile/nicholai', 'dist/nicholai', { recursive: true });
+// The former duplicate career-profile routes now redirect to Nicholai.online
+// through vercel.json; do not copy the stale profile into the production output.
+await cp('public/downloads', 'dist/downloads', { recursive: true });
 await cp('public/downloads/NexusToolboxExtension.zip', 'dist/nexus-toolbox.zip');
 
 // Generate galleries only inside dist; building must not rewrite tracked source files.
