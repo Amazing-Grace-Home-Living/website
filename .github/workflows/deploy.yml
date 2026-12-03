@@ -46,17 +46,17 @@ jobs:
       # ----- GitHub Pages Deploy (existing) -----
       - name: Deploy to GitHub Pages
         run: |
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git config --global user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
 
           WORK=$(mktemp -d)
-          pages_ref=$(git ls-remote --heads origin refs/heads/gh-pages)
-          if [ -n "$pages_ref" ]; then
-            git fetch origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          if git ls-remote --exit-code --heads origin refs/heads/gh-pages >/dev/null; then
+            git fetch --no-tags origin refs/heads/gh-pages:refs/remotes/origin/gh-pages
             git worktree add --detach "$WORK" origin/gh-pages
           else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
             git worktree add --orphan -b gh-pages "$WORK"
-            touch "$WORK/.nojekyll"
           fi
 
           rsync -a --delete --exclude='.git' --exclude='pr-*/' dist/ "$WORK/"
