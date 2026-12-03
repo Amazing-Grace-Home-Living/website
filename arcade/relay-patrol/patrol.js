@@ -9,7 +9,8 @@ const saveStatus = document.querySelector('#save-status');
 const modeSelect = document.querySelector('#patrol-mode');
 const modes = {
   standard: { waves: 3, shields: 3, pace: 1, key: 'amazing-grace-relay-patrol-best-v1' },
-  challenge: { waves: 4, shields: 2, pace: 1.2, key: 'amazing-grace-relay-patrol-challenge-best-v1' }
+  challenge: { waves: 4, shields: 2, pace: 1.2, key: 'amazing-grace-relay-patrol-challenge-best-v1' },
+  holdout: { waves: 6, shields: 2, pace: 1.1, key: 'amazing-grace-relay-patrol-holdout-best-v1' }
 };
 let mode = modes.standard;
 const sessionBests = new Map();
@@ -37,7 +38,7 @@ function selectMode() {
   saveStatus.textContent = '';
   showBest(readBest());
   score.textContent = `Score 0 · Shields ${mode.shields} · Wave 1`;
-  status.textContent = `Protect the relay through ${mode.waves === 3 ? 'three' : 'four'} waves.`;
+  status.textContent = `Protect the relay through ${mode.waves} waves.`;
 }
 const shipY = 366;
 const keys = { ArrowLeft: 'left', ArrowRight: 'right', Space: 'fire' };
@@ -140,7 +141,9 @@ function update(dt) {
       wave++;
       spawned = 0;
       time = -1;
-      status.textContent = `Wave ${wave} incoming.`;
+      status.textContent = wave === mode.waves
+        ? `Final wave incoming. Hold the relay through wave ${wave}.`
+        : `Wave ${wave} incoming.`;
     }
   }
   const readout = `Score ${points} · Shields ${shields} · Wave ${wave}`;

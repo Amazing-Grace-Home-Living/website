@@ -152,3 +152,18 @@ test('Relay Patrol challenge has its own score and locks its mode during a round
   await expect(page.locator('#score')).toContainText('Shields 3');
   await expect(page.locator('#best-score')).toContainText('1100');
 });
+
+test('Relay Patrol Holdout tracks a six-wave best separately', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('amazing-grace-relay-patrol-best-v1', '1100');
+    localStorage.setItem('amazing-grace-relay-patrol-holdout-best-v1', '7200');
+  });
+  await page.goto('/arcade/relay-patrol/');
+  const mode = page.getByLabel('Patrol mode');
+  await mode.selectOption('holdout');
+  await expect(page.locator('#best-score')).toContainText('7200');
+  await expect(page.locator('#score')).toContainText('Shields 2');
+  await expect(page.locator('#status')).toContainText('6 waves');
+  await page.getByRole('button', { name: 'Start patrol' }).click();
+  await expect(mode).toBeDisabled();
+});
