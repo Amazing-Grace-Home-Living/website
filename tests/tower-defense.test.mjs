@@ -71,3 +71,57 @@ test('splash damage removes and rewards all killed enemies', () => {
   g.update();
   assert.equal(g.enemies.length, 0); assert.equal(g.credits, 190);
 });
+
+test('selling a tower refunds 70% of total invested credits and clears selection', () => {
+  const g = game();
+  g.placeTower(3, 4); // costs 60
+  assert.equal(g.credits, 100);
+  assert.equal(g.towers.length, 1);
+  g.placeTower(3, 4); // upgrade costs 48 -> total spent 108
+  assert.equal(g.credits, 52);
+  assert.equal(g.towers[0].level, 2);
+  assert.equal(g.sellTower(3, 4), true);
+  assert.equal(g.towers.length, 0);
+  assert.equal(g.selectedTower, null);
+  assert.equal(g.credits, 52 + Math.floor(108 * 0.7));
+  assert.equal(g.sellTower(3, 4), false);
+});
+
+test('targeting modes select first, strongest, weakest, and closest enemies', () => {
+  const g = game();
+  g.path = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }, { x: 3, y: 0 }];
+  g.placeTower(1, 1); // center (60, 60), range 110
+  const tower = g.towers[0];
+  const nearWeak = { x: 60, y: 20, hp: 10, pathIdx: 0, route: g.path };
+  const leadMid = { x: 140, y: 20, hp: 40, pathIdx: 2, route: g.path };
+  const farStrong = { x: 100, y: 20, hp: 90, pathIdx: 1, route: g.path };
+  g.enemies = [nearWeak, leadMid, farStrong];
+  assert.equal(g.selectTarget(tower), nearWeak);
+  assert.equal(g.cycleTargeting(), 'first');
+  assert.equal(g.selectTarget(tower), leadMid);
+  assert.equal(g.cycleTargeting(), 'strongest');
+  assert.equal(g.selectTarget(tower), farStrong);
+  assert.equal(g.cycleTargeting(), 'weakest');
+  assert.equal(g.selectTarget(tower), nearWeak);
+});
+
+test('pause freezes simulation and Endless Overdrive continues past final wave without re-awarding XP', () => {
+  const g = game();
+  g.wave = 3; g.waveActive = true;
+  g.update();
+  assert.equal(g.status, 'won');
+  const xp = progressSummary(campaign.read()).xp;
+  assert.equal(g.startEndless(), true);
+  assert.equal(g.status, 'ready');
+  assert.equal(g.wave, 4);
+  assert.match(g.getWavePreview(), /Overdrive Wave 4/);
+  g.togglePause();
+  g.waveActive = true;
+  g.enemies = [{ pathIdx: 0, x: 20, y: 20, hp: 10, maxHp: 10, reward: 15, speed: 5, slowDuration: 0 }];
+  g.update();
+  assert.equal(g.enemies[0].x, 20);
+  g.togglePause();
+  g.update();
+  assert.ok(g.enemies[0].x > 20);
+  assert.equal(progressSummary(campaign.read()).xp, xp);
+});
