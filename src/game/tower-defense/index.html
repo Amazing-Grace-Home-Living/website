@@ -146,6 +146,23 @@
         background: rgba(126, 255, 216, 0.12);
         box-shadow: 0 0 12px var(--accent-glow);
       }
+      .tower-card.unaffordable {
+        opacity: 0.58;
+      }
+      .tower-inspector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding: 0.65rem 1rem;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        font-size: 0.85rem;
+      }
+      .tower-inspector strong { color: var(--accent); }
+      .tower-inspector-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
       .tower-card .icon {
         width: 28px;
         height: 28px;
@@ -332,6 +349,7 @@
           <h2 id="intermission-title">Mission secured. Choose what comes next.</h2>
           <p>Take an optional bonus activity, or go straight to another stage. Side activities never block your next mission.</p>
           <div class="intermission-choices">
+            <button class="btn primary" id="btn-endless" type="button">Continue in Endless Overdrive →</button>
             <a href="/arcade/code-matrix/">Code Matrix · earn Signal Bonus credits</a>
             <a href="/arcade/vim-defense/">VIM / Bash Defense · +125 on completion</a>
             <a href="/arcade/powershell-defense/">PowerShell Defense · +175 on completion</a>
@@ -355,6 +373,10 @@
           <div class="hud-pill">Wave: <strong id="wave">1</strong></div>
           <div class="hud-pill">Points: <strong id="arcade-points">0</strong></div>
         </div>
+      </div>
+      <div id="wave-preview" class="hud-pill" style="margin-bottom:0.75rem;border-radius:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        <span id="wave-preview-text">Next wave: 8 hostiles · Drones</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Hotkeys: 1–7 tower · W wave · P pause · F speed · T target · Del sell</span>
       </div>
 
       <section id="sovereign-brief" class="mission-brief" aria-labelledby="directive-title" hidden>
@@ -383,6 +405,14 @@
       </form>
 
       <div class="controls-bar">
+        <div id="tower-inspector" class="tower-inspector" hidden>
+          <span id="inspector-info">Select a tower on the board to inspect, upgrade, or sell it.</span>
+          <div class="tower-inspector-actions">
+            <button class="btn" id="btn-targeting" type="button">Target: Closest</button>
+            <button class="btn" id="btn-upgrade-selected" type="button">Upgrade</button>
+            <button class="btn" id="btn-sell-tower" type="button">Sell (+0 C)</button>
+          </div>
+        </div>
         <div class="towers-grid" id="tower-selector" role="group" aria-label="Select Tower">
           <!-- Populated by JS -->
         </div>
@@ -390,7 +420,9 @@
         <div class="actions-bar">
           <div>
             <button class="btn primary" id="btn-wave" type="button" disabled>Start Next Wave ⚔</button>
+            <button class="btn" id="btn-pause" type="button" aria-pressed="false">Pause</button>
             <button class="btn" id="btn-auto-wave" type="button">Auto-Wave: OFF</button>
+            <button class="btn" id="btn-speed" type="button" aria-pressed="false">Speed: 1x</button>
           </div>
           <div>
             <button class="btn" id="btn-shop" type="button">✦ Arcade Upgrade Vault</button>
@@ -431,6 +463,7 @@
           </div>
           <button class="btn" id="buy-damage" type="button">150 Pts</button>
         </div>
+        <p id="vault-status" role="status" aria-live="polite" style="margin:0.75rem 0 0;font-size:0.85rem;color:var(--accent);min-height:1.2em;"></p>
       </div>
     </div>
 
