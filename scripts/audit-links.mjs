@@ -2,7 +2,7 @@ import { readdir, readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 const skip = new Set(['node_modules', '.git', 'dist', 'artifacts', 'services', 'scripts', 'public']);
 const files = [];
-async function walk(dir) { for (const entry of await readdir(dir, { withFileTypes: true })) { if (skip.has(entry.name)) continue; const file = join(dir, entry.name); if (entry.isDirectory()) await walk(file); else if (entry.name.endsWith('.html')) files.push(file); } }
+async function walk(dir) { for (const entry of await readdir(dir, { withFileTypes: true })) { if (skip.has(entry.name) || entry.name.startsWith('.')) continue; const file = join(dir, entry.name); if (entry.isDirectory()) await walk(file); else if (entry.name.endsWith('.html')) files.push(file); } }
 async function exists(file) { try { await access(file); return true; } catch { return false; } }
 await walk('arcade');
 await walk('lms');
