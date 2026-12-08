@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI Browser Tools | Amazing Grace Home Living</title>
+  <meta name="description" content="Download Nexus Assist for Chrome and Brave. Connect LM Studio, discover local models, and work with your own companion.">
+  <link rel="stylesheet" href="/src/home.css">
+  <style>
+    main { max-width: 1050px; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5.5rem); }
+    .hero { padding-bottom: 3rem; }
+    .lead { max-width: 65ch; }
+    .setup { padding: 2rem clamp(22px, 7vw, 110px) 4rem; }
+    .setup li { margin-bottom: 1.3rem; line-height: 1.7; }
+    code { overflow-wrap: anywhere; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header"><a href="/">Amazing Grace Home Living</a><a href="/toolbox/">Nexus Toolbox</a></header>
+  <main id="content">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">AI beside your browser.</h1>
+      <p class="lead">Nexus Assist 1.0.1 connects Chrome and Brave to a companion on your computer. Use LM Studio for local AI, discover loaded models, review page text, draft files, and mark PDFs.</p>
+      <a class="text-link" href="https://nicholai.online/downloads/nexus-assistant-preview.zip">Download Nexus Assist and companion (.zip)</a>
+      <p class="lead">The toolbar opens the side panel when available, with an extension tab as a fallback. Ollama and cloud providers are optional. API keys belong in the companion's local vault.</p>
+    </section>
+    <section class="setup" aria-labelledby="install-title">
+      <h2 id="install-title">Set up Chrome or Brave</h2>
+      <ol>
+        <li>Extract the ZIP. Install Node.js 22.9 or later on the companion computer.</li>
+        <li>Open <code>chrome://extensions</code> or <code>brave://extensions</code>, enable Developer mode, choose Load unpacked, and select the extracted <code>extension</code> folder.</li>
+        <li>In the extracted <code>companion</code> folder, follow README.md to start the companion with your extension ID and workspace. Enter its temporary token in the extension.</li>
+        <li>Load a chat model in LM Studio and start its Developer server. Choose LM Studio in the extension, refresh local models, select a Model ID, and save the profile.</li>
+      </ol>
+      <p class="lead">Browser actions run after you start a task. Test on a page you control and review the result. The companion must run on the same computer as the browser.</p>
+      <a class="text-link" href="https://nicholai.online/tools#nexus-assistant">Full tools and setup guide</a>
+    </section>
+  </main>
+  <footer><a href="/">Amazing Grace Home Living</a><a href="/privacy/">Privacy</a></footer>
+</body>
+</html>
