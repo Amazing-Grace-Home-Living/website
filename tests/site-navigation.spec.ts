@@ -143,15 +143,16 @@ test('Intune course is discoverable and local progress survives a reload', async
 });
 
 
-test('both room listings show booked status and do not invite unavailable applications', async ({ page }) => {
+test('room listings show availability estimates without a live application link', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.locator('.hero .booking-status')).toContainText('Both residences are fully booked.');
-  await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Currently fully booked.');
+  await expect(page.locator('.hero .booking-status')).toContainText('Largo (1144) and Clearwater: around January 2027. Tampa: around February 2027.');
+  await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room expected around January 2027.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
   await expect(page).toHaveURL(/\/listings\//);
-  await expect(page.locator('#tampa .booking-status')).toContainText('Booked for the next three months.');
-  await expect(page.locator('#clearwater .booking-status')).toContainText('Currently fully booked.');
+  await expect(page.locator('#largo .subtitle')).toContainText('Room expected around January 2027');
+  await expect(page.locator('#tampa .booking-status')).toContainText('Room expected around February 2027.');
+  await expect(page.locator('#clearwater .booking-status')).toContainText('Room expected around January 2027.');
   await expect(page.getByRole('link', { name: /Apply for Tampa/ })).toHaveCount(0);
   await expect(page.locator('a[href*="ApplyNow.aspx"]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth))
