@@ -20,6 +20,10 @@ academy-profile-mobile.png
 audit_and_clean.ps1
 bfg.jar
 
+# Compiled build outputs (.NET and similar). Keep source; do not commit obj/ or bin/.
+obj/
+bin/
+
 # Machine-generated editor/build caches must not be versioned.
 .vs/
 .firebase/

@@ -4,7 +4,8 @@
 - Repository: `Amazing-Grace-Home-Living/website`
 - Production branch: `main`. Use the repository root as the Vercel project root.
 - Build: `npm ci && npm run build`; publish `dist/` using `vercel.json`.
-- Domains: `amazinggracehl.org` and `www.amazinggracehl.org`.
+- Domains: `amazinggracehl.org` and `www.amazinggracehl.org`. Canonical URLs use `https://www.amazinggracehl.org/`.
+- `npm run build` writes `dist/robots.txt` and `dist/sitemap.xml`. Both must be served from the origin with HTTP 200 (`text/plain` and `application/xml`). Cloudflare Bot Preference Sync prepends a managed block when that feature is on and a crawler policy is restrictive; it keeps the origin `Sitemap:` line only when `/robots.txt` already returns 200. The origin file allows general crawling and does not repeat Cloudflare's AI-crawler rules. Firebase Hosting's catch-all rewrite does not replace these files when they exist in `dist/`.
 - GitHub Actions checks the source. Vercel handles the production deployment; CI is **not** a Cloud Run deployment.
 - Check a deployment by visiting `/`, `/listings/`, `/arcade/`, and `/lms/` and testing the mobile menu.
 
