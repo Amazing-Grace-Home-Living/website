@@ -4,7 +4,7 @@ const skip = new Set(['node_modules', '.git', 'dist', 'artifacts', 'services', '
 const files = [];
 async function walk(dir) { for (const entry of await readdir(dir, { withFileTypes: true })) { if (skip.has(entry.name)) continue; const file = join(dir, entry.name); if (entry.isDirectory()) await walk(file); else if (entry.name.endsWith('.html')) files.push(file); } }
 async function exists(file) { try { await access(file); return true; } catch { return false; } }
-for (const directory of ['arcade', 'lms', 'src', 'toolbox', 'stories', 'listings', 'audio-library', 'privacy', 'profile', 'workspace', 'code-matrix']) {
+for (const directory of ['arcade', 'lms', 'src', 'toolbox', 'stories', 'listings', 'audio-library', 'privacy', 'profile', 'workspace', 'code-matrix', 'faq']) {
   await walk(directory);
 }
 files.push('index.html', 'matrix_of_consciousness_match_3_game.html', 'CONNECTION-GUIDE.html');

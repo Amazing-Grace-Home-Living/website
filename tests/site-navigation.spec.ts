@@ -43,7 +43,7 @@ test('mobile menu reveals all important site sections', async ({ page }) => {
   await expect(page).toHaveURL(/#about$/);
 });
 
-for (const route of ['/arcade/', '/lms/', '/audio-library/', '/toolbox/']) {
+for (const route of ['/arcade/', '/lms/', '/audio-library/', '/toolbox/', '/faq/']) {
   test(`${route} renders on a narrow viewport`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     const response = await page.goto(route);
@@ -57,6 +57,44 @@ for (const route of ['/arcade/', '/lms/', '/audio-library/', '/toolbox/']) {
       .toBeLessThanOrEqual(375);
   });
 }
+
+test('sitemap, robots, neighborhood notes, and the availability inquiry are available', async ({ page }) => {
+  const robots = await page.request.get('/robots.txt');
+  expect(robots.status()).toBe(200);
+  expect(robots.headers()['content-type'] || '').toContain('text/plain');
+  const robotsText = await robots.text();
+  expect(robotsText).toContain('Sitemap: https://www.amazinggracehl.org/sitemap.xml');
+  expect(robotsText).toContain('Allow: /');
+  expect(robotsText).not.toMatch(/^Disallow:/m);
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  expect(sitemap.headers()['content-type'] || '').toContain('xml');
+  expect(await sitemap.text()).toContain('https://www.amazinggracehl.org/faq/');
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Where the rooms are.' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read the room FAQ' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+
+  await page.goto('/listings/#availability');
+  const form = page.locator('[data-availability-inquiry]');
+  await expect(page.getByRole('heading', { name: 'Ask about availability.' })).toBeVisible();
+  await form.locator('#inquiry-name').fill('Ada Lovelace');
+  await form.locator('#inquiry-email').fill('ada@example.com');
+  await form.locator('#inquiry-property').selectOption({ label: '926 E Poinsettia Ave, Tampa' });
+  await form.locator('#inquiry-timing').selectOption({ label: 'Around February 2027' });
+  await form.locator('#inquiry-message').fill('Asking about the estimated February opening.');
+  await form.locator('#inquiry-confirm').check();
+  expect(await form.evaluate(node => (node as HTMLFormElement).checkValidity())).toBe(true);
+  await expect(form).toHaveAttribute('action', 'mailto:info@amazinggracehl.org');
+
+  await page.goto('/faq/');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Questions about the rooms');
+  await expect(page.getByRole('heading', { name: 'When are rooms expected?' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
 
 test('both Tampa and Clearwater property sections and galleries are available', async ({ page }) => {
   await page.goto('/listings/');
