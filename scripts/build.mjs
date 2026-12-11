@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import { mkdir, cp, rm, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname, basename } from 'node:path';
+import { robotsTxt, sitemapXml } from './site-metadata.mjs';
 
 dotenv.config({ path: '.env' });
 
@@ -9,7 +10,7 @@ if (dirname(output) !== process.cwd()) throw new Error('Build output must remain
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
 
-for (const path of ['index.html', 'src', 'arcade', 'code-matrix', 'lms', 'stories', 'audio-library', 'assets', 'listings', 'profile', 'toolbox', 'tools', 'workspace', 'privacy']) {
+for (const path of ['index.html', 'src', 'arcade', 'code-matrix', 'lms', 'stories', 'audio-library', 'assets', 'listings', 'faq', 'profile', 'toolbox', 'tools', 'workspace', 'privacy']) {
   await cp(path, `dist/${path}`, {
     recursive: true,
     filter: source => !basename(source).startsWith('.') && basename(source).toLowerCase() !== 'desktop.ini' && basename(source) !== 'node_modules',
@@ -63,6 +64,8 @@ try {
   console.log('Generated auth.js from template');
 } catch (err) {}
 
+await writeFile(resolve(output, 'robots.txt'), robotsTxt());
+await writeFile(resolve(output, 'sitemap.xml'), sitemapXml());
 console.log('Built static site in dist/');
 
 // Vercel analytics should not load on optional Cloud Run or Firebase hosts.
