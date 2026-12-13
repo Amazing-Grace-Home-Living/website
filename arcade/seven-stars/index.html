@@ -67,6 +67,8 @@
             border: 2px solid #4e4e6a;
             border-radius: 1rem;
             cursor: pointer;
+            color: inherit;
+            font: inherit;
             transition: transform 0.2s, box-shadow 0.2s;
         }
         .map-item:hover { transform: translateY(-3px); box-shadow: 0 0 10px #ffd700; border-color: #ffd700; }
@@ -127,10 +129,10 @@
                 <div class="game-content">
                     <div class="map-grid">
                         ${churches.map((c, i) => `
-                            <div class="map-item ${completed.includes(c.name) ? 'completed' : ''}" onclick="window.sevenStarsShowChurch(${i})">
+                            <button type="button" class="map-item ${completed.includes(c.name) ? 'completed' : ''}" onclick="window.sevenStarsShowChurch(${i})">
                                 <svg class="star-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                                 <span style="font-size:0.8rem;font-weight:bold">${c.name.toUpperCase()}</span>
-                            </div>
+                            </button>
                         `).join('')}
                     </div>
                     ${completed.length === 7 ? `<button class="game-btn" style="margin-top:2rem" onclick="window.sevenStarsFinish()">View completed journey</button>` : ''}
