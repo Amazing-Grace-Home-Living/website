@@ -47,20 +47,34 @@ test('build reads curated Clearwater gallery rather than including every asset',
 });
 
 
-test('all three properties show availability estimates without a live application link', () => {
+test('current vacancies and upcoming Largo room show distinct status and move-in costs', () => {
   const tampaHome = homepage.match(/<section class="featured" aria-labelledby="featured-title">([\s\S]*?)<\/section>/)?.[1];
   const clearwaterHome = homepage.match(/<section class="featured" id="clearwater-featured"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const tampaListing = listings.match(/<article class="listing" id="tampa">([\s\S]*?)<!-- TAMPA_SECTION_START -->/)?.[1];
   const clearwaterListing = listings.match(/<article class="listing" id="clearwater">([\s\S]*?)<!-- CLEARWATER_SECTION_START -->/)?.[1];
-  const largoListing = listings.match(/<article class="listing" id="largo">([\s\S]*?)<\/article>/)?.[1];
-  assert.ok(tampaHome && clearwaterHome && tampaListing && clearwaterListing && largoListing);
-  assert.match(homepage, /Largo \(1144\) and Clearwater: around January 2027\. Tampa: around February 2027\. Dates are estimates\./);
-  assert.match(largoListing, /Room expected around January 2027/);
-  assert.match(tampaHome, /Room expected around February 2027/);
-  assert.match(tampaListing, /Room expected around February 2027/);
-  assert.match(clearwaterHome, /Room expected around January 2027/);
-  assert.match(clearwaterListing, /Room expected around January 2027/);
-  assert.doesNotMatch(listings, /ApplyNow\.aspx|Apply for Tampa/);
-  assert.doesNotMatch(homepage, /View all property photos &amp; apply/);
-  assert.match(listings, /previously advertised rate/);
+  const largo1142 = listings.match(/<article class="listing" id="largo-1142">([\s\S]*?)<\/article>/)?.[1];
+  const largo1144 = listings.match(/<article class="listing" id="largo">([\s\S]*?)<\/article>/)?.[1];
+  const faq = readFileSync(new URL('../faq/index.html', import.meta.url), 'utf8');
+
+  assert.match(homepage, /Two rooms available now/);
+  for (const [html, monthly, total] of [
+    [tampaHome, '825', '1,650'], [tampaListing, '825', '1,650'],
+    [clearwaterHome, '750', '1,500'], [clearwaterListing, '750', '1,500'],
+  ]) {
+    assert.ok(html);
+    assert.match(html, /Room available now/);
+    assert.ok(html.includes('$' + monthly), 'show monthly rent');
+    assert.ok(html.includes('$' + total), 'show total move-in cost');
+    assert.match(html, /security deposit/);
+  }
+  assert.ok(largo1142 && largo1144);
+  assert.match(largo1142, /1142 · Largo[\s\S]*?mid-January 2027[\s\S]*?Upcoming[\s\S]*?\$975[\s\S]*?\$1,950/);
+  assert.doesNotMatch(largo1142 + largo1144, /available now/i);
+  assert.match(largo1144, /1144 · Largo/);
+  for (const html of [listings, faq]) {
+    assert.match(html, /<option>1142 · Largo \(upcoming\)<\/option>/);
+    assert.match(html, /<option>As soon as possible<\/option>/);
+  }
+  assert.match(faq, /security deposit equal to one month’s rent: \$1,500, \$1,650, and \$1,950/);
+  assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
 });

@@ -126,9 +126,9 @@ try {
   await page.goto('http://127.0.0.1:4174/listings/');
   assert.equal(await page.locator('.listing').count(), 2);
   assert.equal(await page.locator('#clearwater').count(), 1);
-  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /currently fully booked/i);
-  assert.match(await page.locator('#tampa .booking-status').textContent(), /Booked for the next three months/);
-  assert.match(await page.locator('#clearwater .booking-status').textContent(), /fully booked/i);
+  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /two rooms available now/i);
+  assert.match(await page.locator('#tampa .booking-status').textContent(), /Room available now/);
+  assert.match(await page.locator('#clearwater .booking-status').textContent(), /room available now/i);
   assert.equal(await page.locator('.listing a[href*="pid="]').count(), 0);
   assert.equal(await page.locator('.jump a[href="#tampa"]').count(), 1);
   assert.equal(await page.locator('.jump a[href="#clearwater"]').count(), 1);
@@ -138,7 +138,7 @@ try {
   assert.ok(galleryPhotos.length > 0);
   assert.equal(await page.locator('#tampa .gallery-photo').count(), galleryPhotos.length);
   assert.ok((await page.locator('#tampa .gallery-title').textContent()).includes(`${galleryPhotos.length} photos`));
-  assert.equal(await page.locator('#tampa .price').innerText(), '$850\n/ month · previously advertised rate · utilities included');
+  assert.equal(await page.locator('#tampa .price').innerText(), '$825\n/ month · utilities included');
   await page.locator('.gallery-photo').first().click();
   assert.ok(await page.locator('#photo-viewer').evaluate(d => d.open));
   await page.waitForFunction(() => document.querySelector('#full-photo').naturalWidth > 0);
