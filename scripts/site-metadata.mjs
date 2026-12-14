@@ -87,7 +87,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Tampa',
         url: `${SITE_ORIGIN}/listings/#tampa`,
         image: `${SITE_ORIGIN}/assets/Tampa/IMG_5972.jpg`,
-        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Previously advertised at $850 per month with utilities included. Expected around February 2027 (estimate updated December 10, 2026). Described as near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
+        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Available now at $825 per month with utilities included. Move-in is $1,650: $825 for the first month and $825 for the security deposit. Described as near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '926 E Poinsettia Ave',
@@ -110,7 +110,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Clearwater',
         url: `${SITE_ORIGIN}/listings/#clearwater`,
         image: `${SITE_ORIGIN}/assets/Clearwater/Kitchen.jpg`,
-        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Previously advertised at $900 per month with all utilities included. Expected around January 2027 (estimate updated December 10, 2026). The homepage describes this residence as 10 minutes to the beach.',
+        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Available now at $750 per month with utilities included. Move-in is $1,500: $750 for the first month and $750 for the security deposit. The homepage describes this residence as 10 minutes to the beach.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '118 S San Remo Ave',

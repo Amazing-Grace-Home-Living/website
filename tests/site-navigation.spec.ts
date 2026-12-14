@@ -84,15 +84,15 @@ test('sitemap, robots, neighborhood notes, and the availability inquiry are avai
   await form.locator('#inquiry-name').fill('Ada Lovelace');
   await form.locator('#inquiry-email').fill('ada@example.com');
   await form.locator('#inquiry-property').selectOption({ label: '926 E Poinsettia Ave, Tampa' });
-  await form.locator('#inquiry-timing').selectOption({ label: 'Around February 2027' });
-  await form.locator('#inquiry-message').fill('Asking about the estimated February opening.');
+  await form.locator('#inquiry-timing').selectOption({ label: 'As soon as possible' });
+  await form.locator('#inquiry-message').fill('Asking about the available Tampa room.');
   await form.locator('#inquiry-confirm').check();
   expect(await form.evaluate(node => (node as HTMLFormElement).checkValidity())).toBe(true);
   await expect(form).toHaveAttribute('action', 'mailto:info@amazinggracehl.org');
 
   await page.goto('/faq/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Questions about the rooms');
-  await expect(page.getByRole('heading', { name: 'When are rooms expected?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Which rooms are available?' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
@@ -181,16 +181,20 @@ test('Intune course is discoverable and local progress survives a reload', async
 });
 
 
-test('room listings show availability estimates without a live application link', async ({ page }) => {
+test('mobile room listings show current and upcoming vacancies without an application link', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.locator('.hero .booking-status')).toContainText('Largo (1144) and Clearwater: around January 2027. Tampa: around February 2027.');
-  await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room expected around January 2027.');
+  await expect(page.locator('.hero .booking-status')).toContainText('Two rooms available now.');
+  await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
   await expect(page).toHaveURL(/\/listings\//);
-  await expect(page.locator('#largo .subtitle')).toContainText('Room expected around January 2027');
-  await expect(page.locator('#tampa .booking-status')).toContainText('Room expected around February 2027.');
-  await expect(page.locator('#clearwater .booking-status')).toContainText('Room expected around January 2027.');
+  await expect(page.locator('#largo .subtitle')).toContainText('Ask about this residence');
+  await expect(page.locator('#largo-1142 .subtitle')).toContainText('Expected around mid-January 2027');
+  await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
+  await expect(page.locator('#tampa')).toContainText('$1,650 to move in');
+  await expect(page.locator('#clearwater')).toContainText('$1,500 to move in');
+  await expect(page.locator('#tampa .booking-status')).toContainText('Room available now.');
+  await expect(page.locator('#clearwater .booking-status')).toContainText('Room available now.');
   await expect(page.getByRole('link', { name: /Apply for Tampa/ })).toHaveCount(0);
   await expect(page.locator('a[href*="ApplyNow.aspx"]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth))
