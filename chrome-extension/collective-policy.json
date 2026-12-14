@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "profiles": {
+    "mobile": {
+      "local": "Qwen3.5-0.8B",
+      "cloud": null
+    },
+    "laptop": {
+      "local": "Qwen3.5-2B",
+      "cloud": "gpt-6-luna"
+    },
+    "browser": {
+      "local": "Gemini Nano",
+      "cloud": "gpt-6.1-terra"
+    }
+  },
+  "cloud": {
+    "enabled": false,
+    "dailyBudgetUsd": 0,
+    "requireExplicitOptIn": true,
+    "requireServerBudgetReservation": true,
+    "maxCallsPerTask": 1,
+    "maxOutputTokens": 1024,
+    "allowRecursiveEscalation": false
+  },
+  "collaboration": {
+    "enabled": false,
+    "requireAuthenticatedPeers": true,
+    "shareVerifiedLessonsOnly": true,
+    "excludeSecrets": true,
+    "allowRemoteCodeExecution": false
+  },
+  "targetTaskShare": {
+    "local": 0.9,
+    "luna": 0.09,
+    "terra": 0.01
+  }
+}
