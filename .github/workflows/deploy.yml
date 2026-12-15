@@ -1,4 +1,4 @@
-name: GitHub Pages and Firebase Hosting (manual)
+name: GitHub Pages (manual fallback)
 
 on:
   workflow_dispatch:
@@ -7,25 +7,15 @@ permissions:
   contents: write
 
 concurrency:
-  group: manual-pages-firebase-deploy
+  group: manual-pages-deploy
   cancel-in-progress: false
 
 jobs:
   build-and-deploy:
-    name: Build & Deploy (GitHub Pages + Firebase)
+    name: Build & Deploy (GitHub Pages)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Verify Firebase deployment settings
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-        run: |
-          if [ -z "$FIREBASE_TOKEN" ] || [ -z "$FIREBASE_PROJECT_ID" ]; then
-            echo "::error::Configure FIREBASE_TOKEN and FIREBASE_PROJECT_ID before running this workflow."
-            exit 1
-          fi
-
       # Checkout repo
       - uses: actions/checkout@v4
 
@@ -69,16 +59,3 @@ jobs:
           else
             echo "Nothing changed, skipping push."
           fi
-
-      # ----- Firebase Hosting Deploy -----
-      - name: Install Firebase CLI
-        run: npm install -g firebase-tools
-
-      - name: Deploy to Firebase Hosting
-        env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
-          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
-        run: |
-          # Optional: select project explicitly
-          firebase use $FIREBASE_PROJECT_ID
-          firebase deploy --only hosting --project $FIREBASE_PROJECT_ID --token "$FIREBASE_TOKEN"
