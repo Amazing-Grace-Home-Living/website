@@ -34,7 +34,7 @@ function show(name, focus=true){
     '<div class="grid">'+M.map((m,i)=>'<article class="tile"><p class="eyebrow">LESSON '+(i+1)+'</p><h3>'+html(m.title)+'</h3><small>'+html(m.reading)+'</small><p>'+html(m.guide)+'</p><p><strong>Reflect:</strong> '+html(m.reflect)+'</p>'+btn('Try this quiz','quiz',i)+'</article>').join('')+'</div>'+btn('Print study guide','print'));
  }else if(name==='quiz'){
   paint(heading('Topic quizzes','Get instant feedback. The first correct answer earns 10 points; retries are free.')+
-    '<div class="grid">'+M.map((m,i)=>'<article class="tile"><h3>'+html(m.title)+'</h3><p>'+m.quiz.filter((_,j)=>state.awards.includes('quiz:'+i+':'+j)).length+' of '+m.quiz.length+' mastered</p>'+btn('Start quiz','quiz',i)+'</article>').join('')+'</div>');
+    '<div class="grid">'+M.map((m,i)=>'<article class="tile"><h3>'+html(m.title)+'</h3><p>'+m.quiz.filter(q=>state.awards.includes(q[4])).length+' of '+m.quiz.length+' mastered</p>'+btn('Start quiz','quiz',i)+'</article>').join('')+'</div>');
  }else if(name==='games'){
   paint(heading('Minigames','Each game awards 25 points the first time you complete it.')+'<div class="grid"><article class="tile"><h3>Verse Match</h3><p>Connect each clue to its passage.</p>'+btn('Play Verse Match','match')+'</article><article class="tile"><h3>Story Sequence</h3><p>Put three scenes in order in each of three rounds.</p>'+btn('Play Story Sequence','order')+'</article></div>');
  }else if(name==='exam'){
