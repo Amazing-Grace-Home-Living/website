@@ -49,6 +49,10 @@ Edit sources rather than generated `dist/`. Property listings are operational co
 
 See [deployment and Cloud Run troubleshooting](docs/deployment.md) and [repository instructions](AGENTS.md) for complete setup, known failure modes and deployment verification.
 
+## Property office
+
+Staff property management lives at `/manage/` and is not public. Published listings can also appear on `/vacancies/`. The API is a Vercel serverless function; local preview is `npm run pms:dev`. Architecture, environment variables, and the Google, Meta, Zillow, and Qwen setup are in [docs/pms.md](docs/pms.md). The hand-edited rooms page stays the primary rental page.
+
 ## Security and privacy
 
 - Never commit credentials, host tokens, service-account JSON or live `.env` values. Use host or provider secrets.

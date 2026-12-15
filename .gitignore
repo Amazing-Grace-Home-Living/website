@@ -2,6 +2,8 @@ node_modules/
 dist/
 .vercel/
 .env*
+!.env.example
+.data/
 assets/.env
 *.log
 artifacts/
