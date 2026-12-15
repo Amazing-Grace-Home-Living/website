@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Published room vacancies from Amazing Grace Home Living. This board shows only rooms the property office has marked published.">
+  <title>Vacancy board | Amazing Grace Home Living</title>
+  <link rel="canonical" href="https://www.amazinggracehl.org/vacancies/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.amazinggracehl.org/vacancies/">
+  <meta property="og:title" content="Vacancy board | Amazing Grace Home Living">
+  <meta property="og:description" content="Published room vacancies from Amazing Grace Home Living.">
+  <meta property="og:image" content="https://www.amazinggracehl.org/assets/Tampa/IMG_5972.jpg">
+  <meta property="og:image:alt" content="Shared living room at the Tampa residence">
+  <link rel="icon" href="/assets/home/site-icon.webp">
+  <link rel="stylesheet" href="/src/home.css">
+  <link rel="stylesheet" href="/src/brand.css">
+  <link rel="stylesheet" href="/vacancies/vacancies.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="logo" href="/" aria-label="Amazing Grace Home Living homepage">
+    <svg class="brand-horizontal" viewBox="15 910 1235 300" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg>
+    <svg class="brand-compact" viewBox="805 310 450 440" aria-hidden="true"><image href="/assets/home/brand-sheet.webp" width="1280" height="1280"/></svg>
+  </a>
+  <nav class="desktop-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/listings/">Rooms</a><a href="/vacancies/" aria-current="page">Vacancy board</a><a href="/faq/">FAQ</a></nav>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a href="/listings/">Rooms</a><a href="/faq/">FAQ</a></nav>
+</header>
+<main id="content" tabindex="-1">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="kicker">TAMPA BAY · FLORIDA</p>
+      <h1>Vacancy board</h1>
+      <p class="lead">Rooms the property office has marked published. The main rooms page still has the photo galleries and the notes written there.</p>
+      <p><a class="text-link" href="/listings/">View the rooms page <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </section>
+  <section class="vacancies" aria-live="polite">
+    <div id="vacancy-list"><p>Loading published vacancies.</p></div>
+  </section>
+  <section class="inquiry" id="inquiry" aria-labelledby="inquiry-title">
+    <p class="kicker">INQUIRY</p>
+    <h2 id="inquiry-title">Ask about a published room.</h2>
+    <p>This form is stored for the property office so they can reply. It does not reserve a room. Do not send funds before availability and terms are confirmed.</p>
+    <form id="vacancy-form">
+      <div class="hp" aria-hidden="true">
+        <label for="company">Company website</label>
+        <input id="company" name="company" tabindex="-1" autocomplete="off">
+      </div>
+      <label for="inquiry-name">Name</label>
+      <input id="inquiry-name" name="name" required maxlength="120" autocomplete="name">
+      <label for="inquiry-email">Email</label>
+      <input id="inquiry-email" name="email" type="email" required maxlength="200" autocomplete="email">
+      <label for="inquiry-phone">Phone (optional)</label>
+      <input id="inquiry-phone" name="phone" maxlength="40" autocomplete="tel">
+      <label for="inquiry-listing">Room</label>
+      <select id="inquiry-listing" name="listingId"><option value="">Not sure yet</option></select>
+      <label for="inquiry-message">Message</label>
+      <textarea id="inquiry-message" name="message" required maxlength="2000"></textarea>
+      <label class="check"><input id="inquiry-consent" name="consent" type="checkbox" required> I understand this inquiry does not reserve a room.</label>
+      <button type="submit">Send inquiry</button>
+      <p id="inquiry-status" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><span>© <span id="year">2026</span> Amazing Grace Home Living</span><a href="/privacy/">Privacy</a><a href="/listings/">Rooms</a><span class="design-credit">Web design by <a href="https://nicholai.online" target="_blank" rel="noopener noreferrer">Nicholai Madias</a></span></footer>
+<script type="module" src="/vacancies/vacancies.js"></script>
+<script src="/src/home-navigation.js" defer></script>
+</body>
+</html>
