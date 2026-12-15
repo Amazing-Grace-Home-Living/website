@@ -138,7 +138,7 @@ try {
   assert.ok(galleryPhotos.length > 0);
   assert.equal(await page.locator('#tampa .gallery-photo').count(), galleryPhotos.length);
   assert.ok((await page.locator('#tampa .gallery-title').textContent()).includes(`${galleryPhotos.length} photos`));
-  assert.equal(await page.locator('#tampa .price').innerText(), '$825\n/ month · utilities included');
+  assert.equal(await page.locator('#tampa .price').innerText(), '$850\n/ month · utilities included');
   await page.locator('.gallery-photo').first().click();
   assert.ok(await page.locator('#photo-viewer').evaluate(d => d.open));
   await page.waitForFunction(() => document.querySelector('#full-photo').naturalWidth > 0);
