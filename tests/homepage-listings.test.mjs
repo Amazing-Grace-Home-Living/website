@@ -58,7 +58,7 @@ test('current vacancies and upcoming Largo room show distinct status and move-in
 
   assert.match(homepage, /Two rooms available now/);
   for (const [html, monthly, total] of [
-    [tampaHome, '825', '1,650'], [tampaListing, '825', '1,650'],
+    [tampaHome, '850', '1,700'], [tampaListing, '850', '1,700'],
     [clearwaterHome, '750', '1,500'], [clearwaterListing, '750', '1,500'],
   ]) {
     assert.ok(html);
@@ -75,6 +75,6 @@ test('current vacancies and upcoming Largo room show distinct status and move-in
     assert.match(html, /<option>1142 · Largo \(upcoming\)<\/option>/);
     assert.match(html, /<option>As soon as possible<\/option>/);
   }
-  assert.match(faq, /security deposit equal to one month’s rent: \$1,500, \$1,650, and \$1,950/);
+  assert.match(faq, /security deposit equal to one month’s rent: \$1,500, \$1,700, and \$1,950/);
   assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
 });

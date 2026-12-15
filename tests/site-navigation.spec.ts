@@ -191,7 +191,7 @@ test('mobile room listings show current and upcoming vacancies without an applic
   await expect(page.locator('#largo .subtitle')).toContainText('Ask about this residence');
   await expect(page.locator('#largo-1142 .subtitle')).toContainText('Expected around mid-January 2027');
   await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
-  await expect(page.locator('#tampa')).toContainText('$1,650 to move in');
+  await expect(page.locator('#tampa')).toContainText('$1,700 to move in');
   await expect(page.locator('#clearwater')).toContainText('$1,500 to move in');
   await expect(page.locator('#tampa .booking-status')).toContainText('Room available now.');
   await expect(page.locator('#clearwater .booking-status')).toContainText('Room available now.');
