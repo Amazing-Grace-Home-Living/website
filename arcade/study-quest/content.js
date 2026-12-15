@@ -1,4 +1,5 @@
 // Quiz and match material adapted from Voice of Jesus Ministry; Seven Stars guide also draws on the Amazing Grace Arcade.
+// Each quiz tuple ends with a permanent reward ID. Keep it when editing or moving an existing question.
 export const MODULES = [
   {
     "id": "becoming-a-neighbor",
@@ -29,7 +30,8 @@ export const MODULES = [
           "He tells the innkeeper not to get involved"
         ],
         0,
-        "In Luke 10:35, the Samaritan pays the innkeeper and commits to cover further expenses."
+        "In Luke 10:35, the Samaritan pays the innkeeper and commits to cover further expenses.",
+        "quiz:neighbor-follow-through"
       ],
       [
         "What does the passage tell us about why the priest and Levite passed by?",
@@ -39,7 +41,8 @@ export const MODULES = [
           "They already offered to come back"
         ],
         1,
-        "Luke 10:31–32 tells us what they saw and did, but does not give their motives."
+        "Luke 10:31–32 tells us what they saw and did, but does not give their motives.",
+        "quiz:neighbor-motives"
       ],
       [
         "How does the expert in the law identify the neighbor?",
@@ -49,7 +52,8 @@ export const MODULES = [
           "By the mercy he showed"
         ],
         2,
-        "In Luke 10:36–37, the answer is the one who showed mercy."
+        "In Luke 10:36–37, the answer is the one who showed mercy.",
+        "quiz:neighbor-mercy"
       ]
     ]
   },
@@ -82,7 +86,8 @@ export const MODULES = [
           "A test of how much we can memorize"
         ],
         0,
-        "A lamp lights the next steps. The psalm pictures God’s word guiding the way we walk."
+        "A lamp lights the next steps. The psalm pictures God’s word guiding the way we walk.",
+        "quiz:word-lamp"
       ],
       [
         "What does James ask readers to do after hearing the word?",
@@ -92,7 +97,8 @@ export const MODULES = [
           "Wait for someone else to act"
         ],
         1,
-        "James 1:22 calls readers to be doers of the word."
+        "James 1:22 calls readers to be doers of the word.",
+        "quiz:word-doers"
       ],
       [
         "What makes the wise builder different in Matthew 7:24?",
@@ -102,7 +108,8 @@ export const MODULES = [
           "The builder hears Jesus and acts on his words"
         ],
         2,
-        "Jesus compares hearing and doing his words to building on rock."
+        "Jesus compares hearing and doing his words to building on rock.",
+        "quiz:word-wise-builder"
       ]
     ]
   },
@@ -135,7 +142,8 @@ export const MODULES = [
           "How they chose their leaders"
         ],
         1,
-        "Paul asks whether they received the Spirit by works of the law or by hearing with faith."
+        "Paul asks whether they received the Spirit by works of the law or by hearing with faith.",
+        "quiz:galatians-spirit"
       ],
       [
         "What happens to God’s earlier promise when the law comes?",
@@ -145,7 +153,8 @@ export const MODULES = [
           "The promise still stands"
         ],
         2,
-        "Galatians 3:17 says the later law does not annul the promise."
+        "Galatians 3:17 says the later law does not annul the promise.",
+        "quiz:galatians-promise"
       ],
       [
         "Who are heirs according to the promise in Galatians 3:29?",
@@ -155,7 +164,8 @@ export const MODULES = [
           "Only those who held public office"
         ],
         0,
-        "Paul says those who belong to Christ are Abraham’s offspring and heirs."
+        "Paul says those who belong to Christ are Abraham’s offspring and heirs.",
+        "quiz:galatians-heirs"
       ]
     ]
   },
@@ -188,7 +198,8 @@ export const MODULES = [
           "Seven mountains"
         ],
         1,
-        "The passage distinguishes the stars from the lampstands and names the lampstands as the churches."
+        "The passage distinguishes the stars from the lampstands and names the lampstands as the churches.",
+        "quiz:stars-lampstands"
       ],
       [
         "What does the message to Ephesus pair with correction?",
@@ -198,7 +209,8 @@ export const MODULES = [
           "A request to ignore the past"
         ],
         0,
-        "Revelation 2:2–5 acknowledges the church’s labor before calling it back to its first love."
+        "Revelation 2:2–5 acknowledges the church’s labor before calling it back to its first love.",
+        "quiz:ephesus-encouragement"
       ],
       [
         "What action does the message to Ephesus call for?",
@@ -208,7 +220,8 @@ export const MODULES = [
           "Remember, repent, and do the first works"
         ],
         2,
-        "Revelation 2:5 gives the church concrete steps in response to the correction."
+        "Revelation 2:5 gives the church concrete steps in response to the correction.",
+        "quiz:ephesus-response"
       ]
     ]
   }

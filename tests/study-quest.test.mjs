@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MODULES, EXAM } from '../arcade/study-quest/content.js';
 import { KEY, empty, balance, buy, load, gradeQuiz, gradeExam, finishGame } from '../arcade/study-quest/engine.js';
-import { awardBonus, claimBonus } from '../src/game/learning/bonus-store.js';
+import { awardBonus, claimBonus, readBonus } from '../src/game/learning/bonus-store.js';
 
 test('guide content and distinct exam cover four topics',()=>{
  assert.equal(MODULES.length,4);
@@ -53,4 +53,35 @@ test('inventory survives reload and the existing defense reserve claims the pass
  assert.equal(claimBonus(storage),50);
  awardBonus(id,50,storage);
  assert.equal(claimBonus(storage),0);
+});
+
+test('legacy progress maps to stable questions without changing purchases or the defense reserve',()=>{
+ const data=new Map();
+ const storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)};
+ storage.setItem(KEY,JSON.stringify({version:1,awards:['quiz:0:0','quiz:neighbor-follow-through','exam'],inventory:['defense'],best:12,attempts:2}));
+ awardBonus('study-quest-defense-pass-v1',50,storage);
+ const [mercy,word]=MODULES;
+ const [first,second]=mercy.quiz;
+ try {
+  [MODULES[0],MODULES[1]]=[word,mercy];
+  [mercy.quiz[0],mercy.quiz[1]]=[second,first];
+  const saved=load(storage);
+  assert.deepEqual(saved.awards,['quiz:neighbor-follow-through','exam']);
+  assert.equal(balance(saved),25);
+  assert.deepEqual(saved.inventory,['defense']);
+  assert.equal(saved.best,12);
+  assert.equal(saved.attempts,2);
+  assert.equal(gradeQuiz(saved,1,1,first[2]).points,0);
+  assert.equal(gradeQuiz(saved,0,0,word.quiz[0][2]).points,10);
+  assert.deepEqual(readBonus(storage),{credits:50,awards:['study-quest-defense-pass-v1']});
+ } finally {
+  [MODULES[0],MODULES[1]]=[mercy,word];
+  [mercy.quiz[0],mercy.quiz[1]]=[first,second];
+ }
+});
+
+test('every quiz has a unique stable reward ID',()=>{
+ const ids=MODULES.flatMap(m=>m.quiz.map(q=>q[4]));
+ assert.equal(new Set(ids).size,ids.length);
+ assert.ok(ids.every(id=>/^quiz:[a-z-]+$/.test(id)));
 });
