@@ -1,7 +1,7 @@
 import { DIRECTIVES, SOVEREIGN_ROUTES, WAVE_LESSONS, buildCost, damageType, applyDamage, beamTargets } from './sovereign.js';
 import { campaign } from '../learning/campaign-store.js';
 import { LEVELS } from '../learning/curriculum.js';
-import { claimBonus } from '../learning/bonus-store.js';
+import { claimBonus, readBonus } from '../learning/bonus-store.js';
 const MISSIONS = Object.fromEntries(LEVELS.filter(level => level.stage).map(level => [level.stage, level]));
 
 /**
@@ -153,8 +153,7 @@ export class TowerDefenseGame {
   }
 
   applyVaultBonuses() {
-    this.bonusCredits = claimBonus();
-    this.credits = 160 + (this.vault.economy * 50) + this.bonusCredits;
+    this.credits = 160 + (this.vault.economy * 50);
     this.maxHealth = 25 + (this.vault.integrity * 10);
     this.health = this.maxHealth;
     if (this.stage === 'sovereign') { this.credits += 340; this.maxHealth += 75; this.health = this.maxHealth - 15; }
@@ -189,7 +188,7 @@ export class TowerDefenseGame {
     this.status = 'ready';
     this.applyVaultBonuses();
     this.setupUI();
-    this.announce(`Mission ready. ${this.bonusCredits ? `Signal bonus +${this.bonusCredits} credits. ` : ''}${this.stage === 'sovereign' ? 'Choose a directive before building. ' : ''}Clear ${MISSIONS[this.stage].waves} waves with core health left. Place towers off the path, then start a wave.`);
+    this.announce(`Mission ready. ${readBonus().credits ? 'Signal bonus available. Use it now or start Wave 1 to apply it. ' : ''}${this.stage === 'sovereign' ? 'Choose a directive before building. ' : ''}Clear ${MISSIONS[this.stage].waves} waves with core health left. Place towers off the path, then start a wave.`);
   }
 
   setupUI() {
@@ -266,6 +265,10 @@ export class TowerDefenseGame {
     });
 
     // Buttons
+    document.getElementById('btn-signal-bonus')?.addEventListener('click', () => {
+      const credits = this.useSignalBonus();
+      if (credits) this.announce(`Signal bonus +${credits} credits.`);
+    });
     document.getElementById('btn-wave').addEventListener('click', () => this.startWave());
     document.getElementById('btn-auto-wave').addEventListener('click', (e) => {
       if (this.status !== 'ready') return;
@@ -401,17 +404,27 @@ export class TowerDefenseGame {
     this.announce(`${def.name} placed at column ${col + 1}, row ${row + 1}. ${this.credits} credits remaining.`);
   }
 
+  useSignalBonus() {
+    if (this.status !== 'ready' || (this.stage === 'sovereign' && !this.directive)) return 0;
+    const credits = claimBonus();
+    if (credits) this.credits += credits;
+    this.updateHUD();
+    return credits;
+  }
+
   startWave() {
     if (this.waveActive || this.status !== 'ready') return;
     if (this.stage === 'sovereign' && !this.directive) { this.announce('Choose a directive before Wave 10.'); return; }
     clearTimeout(this.autoTimer);
     this.autoTimer = null;
+    const bonusCredits = this.wave === 1 ? this.useSignalBonus() : 0;
     this.waveActive = true;
     this.enemiesToSpawn = this.stage === 'sovereign' ? Math.ceil((14 + this.wave * 3) * (this.directive === 'dominion' ? 1.2 : 1)) : 6 + Math.floor(this.wave * 2.2);
     this.spawnedCount = 0;
     this.spawnTimer = 0;
     this.updateHUD();
-    this.announce(this.stage === 'sovereign' ? WAVE_LESSONS[this.wave - 1] : `Wave ${this.wave} of ${MISSIONS[this.stage].waves} started.`);
+    const message = this.stage === 'sovereign' ? WAVE_LESSONS[this.wave - 1] : `Wave ${this.wave} of ${MISSIONS[this.stage].waves} started.`;
+    this.announce(bonusCredits ? `Signal bonus +${bonusCredits} credits. ${message}` : message);
   }
 
   spawnEnemy() {
@@ -825,6 +838,13 @@ export class TowerDefenseGame {
     document.getElementById('btn-wave').disabled = this.status !== 'ready' || this.waveActive;
     document.getElementById('btn-auto-wave').disabled = this.status !== 'ready';
     document.getElementById('btn-place').disabled = this.status !== 'ready';
+    const bonusButton = document.getElementById('btn-signal-bonus');
+    if (bonusButton) {
+      const pending = readBonus().credits;
+      bonusButton.hidden = pending === 0;
+      bonusButton.disabled = this.status !== 'ready' || (this.stage === 'sovereign' && !this.directive);
+      bonusButton.textContent = `Use Signal Bonus (+${pending})`;
+    }
     document.getElementById('btn-auto-wave').textContent = `Auto-Wave: ${this.autoWave ? 'ON' : 'OFF'}`;
     const starter = document.getElementById('btn-starter-tower');
     starter.hidden = this.stage !== 'nexus';

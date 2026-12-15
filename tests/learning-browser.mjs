@@ -96,6 +96,14 @@ try {
     await visit(`/src/game/tower-defense/index.html?stage=${stage}`);
     await page.waitForFunction(() => document.getElementById('mission-status').textContent.includes('Mission ready'));
     if (stage === 'nexus') {
+      const pending = () => page.evaluate(() => JSON.parse(localStorage.getItem('amazing-grace-signal-bonus-v1')).credits);
+      assert.equal(await pending(), 50);
+      assert.equal(await page.locator('#credits').textContent(), '160');
+      await page.reload();
+      await page.waitForFunction(() => document.getElementById('mission-status').textContent.includes('Mission ready'));
+      assert.equal(await pending(), 50);
+      assert.equal(await page.locator('#credits').textContent(), '160');
+      await page.locator('#btn-signal-bonus').click();
       assert.match(await page.locator('#mission-status').textContent(), /Signal bonus \+50 credits/);
       assert.equal(await page.locator('#credits').textContent(), '210');
       assert.equal(JSON.parse(await page.evaluate(() => localStorage.getItem('amazing-grace-signal-bonus-v1'))).credits, 0);
