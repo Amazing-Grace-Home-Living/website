@@ -20,7 +20,7 @@ function render() {
     document.querySelector('.stats')?.insertAdjacentElement('afterend', bonus);
   }
   const bonusState = readBonus();
-  bonus.innerHTML = `<div><p class="eyebrow">SHARED REWARD / SIGNAL BONUS</p><h2>${bonusState.credits} credits ready</h2><p>Complete optional Matrix, VIM/Bash, or PowerShell challenges to build this reserve. It is claimed automatically at the start of your next Matrix defense mission.</p></div><span class="bonus-icon" aria-hidden="true">✦</span>`;
+  bonus.innerHTML = `<div><p class="eyebrow">SHARED REWARD / SIGNAL BONUS</p><h2>${bonusState.credits} credits ready</h2><p>Complete optional Matrix, VIM/Bash, or PowerShell challenges to build this reserve. Use it in Matrix Defense before building, or let starting Wave 1 claim it. Opening or reloading an idle board won’t spend the reserve.</p></div><span class="bonus-icon" aria-hidden="true">✦</span>`;
   const practice = document.querySelector('#practice');
   if (practice) {
     const heading = practice.querySelector('.section-heading h2');
