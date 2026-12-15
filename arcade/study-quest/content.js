@@ -109,8 +109,8 @@ export const MODULES = [
   {
     "id": "galatians-3",
     "title": "Faith and promise",
-    "reading": "Galatians 3:6–29",
-    "guide": "Follow Paul’s sequence: Abraham believes, the promise comes before the law, and those who belong to Christ are heirs of the promise.",
+    "reading": "Galatians 3:1–29",
+    "guide": "Start with Paul’s question about how the Galatians received the Spirit, then follow his sequence: Abraham believes, the promise comes before the law, and those who belong to Christ are heirs of the promise.",
     "reflect": "Explain in your own words why a later law does not erase an earlier promise.",
     "matches": [
       [

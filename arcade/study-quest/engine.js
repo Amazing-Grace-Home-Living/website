@@ -5,7 +5,7 @@ export const CATALOG = [
   {id:'journal', name:'Traveler’s Journal', icon:'▤', section:'Town Market', cost:35, note:'A collectible from the town market.'},
   {id:'patch', name:'Study Scout Patch', icon:'★', section:'Point Store', cost:30, note:'Add the Study Scout patch to your inventory.'},
   {id:'crest', name:'Seven Stars Crest', icon:'✹', section:'Super Duper Malls', cost:70, note:'A commemorative crest for your collection.'},
-  {id:'defense', name:'Matrix Defense Supply Pass', icon:'⬡', section:'Super Duper Malls', cost:45, credits:50, note:'Exchange for 50 Signal Bonus credits. Matrix Defense claims them when you start a mission on this site.'},
+  {id:'defense', name:'Matrix Defense Supply Pass', icon:'⬡', section:'Super Duper Malls', cost:45, credits:50, note:'Exchange for 50 Signal Bonus credits. In Matrix Defense, choose Use Signal Bonus or start Wave 1. Just opening the game won’t spend them.'},
 ];
 const rewards = Object.fromEntries([
   ...MODULES.flatMap((m,i)=>m.quiz.map((_,j)=>['quiz:'+i+':'+j,10])),
