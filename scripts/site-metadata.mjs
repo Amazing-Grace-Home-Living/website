@@ -4,12 +4,13 @@
 // Cloudflare serve only the managed block.
 
 export const SITE_ORIGIN = 'https://www.amazinggracehl.org';
-export const SITEMAP_LASTMOD = '2026-12-11';
+export const SITEMAP_LASTMOD = '2026-12-15';
 
 /** Indexable public routes. Profile redirects and private companion paths stay out. */
 export const PUBLIC_ROUTES = [
   { path: '/', priority: '1.0' },
   { path: '/listings/', priority: '0.9' },
+  { path: '/vacancies/', priority: '0.8' },
   { path: '/faq/', priority: '0.8' },
   { path: '/arcade/', priority: '0.6' },
   { path: '/lms/', priority: '0.6' },

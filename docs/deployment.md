@@ -8,6 +8,7 @@
 - `npm run build` writes `dist/robots.txt` and `dist/sitemap.xml`. Both must be served from the origin with HTTP 200 (`text/plain` and `application/xml`). Cloudflare Bot Preference Sync prepends a managed block when that feature is on and a crawler policy is restrictive; it keeps the origin `Sitemap:` line only when `/robots.txt` already returns 200. The origin file allows general crawling and does not repeat Cloudflare's AI-crawler rules. Firebase Hosting's catch-all rewrite does not replace these files when they exist in `dist/`.
 - GitHub Actions checks the source. Vercel handles the production deployment; CI is **not** a Cloud Run deployment.
 - Check a deployment by visiting `/`, `/listings/`, `/arcade/`, and `/lms/` and testing the mobile menu.
+- The property office adds Vercel Serverless Functions under `api/pms/` next to this static build. Set `DATABASE_URL` and `PMS_SESSION_SECRET` in the Vercel project before using `/manage/` in production. The optional Cloud Run image still serves only `dist/` and does not run those functions. Setup for Google, Messenger, Qwen, and the database is in [pms.md](pms.md).
 
 ## Optional Cloud Run
 The repository had a Dockerfile that used Node 20, installed production-only dependencies (while the site build needs development tools), and started `bridge.mjs`—a private, loopback-only companion. This is unsuitable for a public Cloud Run website.
