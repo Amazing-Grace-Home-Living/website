@@ -70,7 +70,9 @@ test('current vacancies and upcoming Largo room show distinct status and move-in
   assert.ok(largo1142 && largo1144);
   assert.match(largo1142, /1142 · Largo[\s\S]*?mid-January 2027[\s\S]*?Upcoming[\s\S]*?\$975[\s\S]*?\$1,950/);
   assert.doesNotMatch(largo1142 + largo1144, /available now/i);
-  assert.match(largo1144, /1144 · Largo/);
+  assert.match(largo1144, /1144 7th St · Largo/);
+  assert.match(largo1144, /\$2,100[\s\S]*?Application fee: \$50[\s\S]*?\$4,200[\s\S]*?\$2,100 security deposit/);
+  assert.match(largo1144, /application fee is separate/i);
   for (const html of [listings, faq]) {
     assert.match(html, /<option>1142 · Largo \(upcoming\)<\/option>/);
     assert.match(html, /<option>As soon as possible<\/option>/);
