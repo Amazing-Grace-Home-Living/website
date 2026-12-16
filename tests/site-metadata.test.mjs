@@ -104,9 +104,29 @@ test('availability inquiry uses the published email and stores nothing on the si
   assert.match(read('privacy/index.html'), /does not store that message/);
 });
 
-test('public footers credit the designer', () => {
-  for (const file of ['index.html', 'listings/index.html', 'faq/index.html', 'arcade/index.html', 'lms/index.html', 'src/blog.html']) {
-    assert.match(read(file), /Web design by <a href="https:\/\/nicholai\.online"/);
+test('public footers credit the designer at the current portfolio', () => {
+  const destination = 'https://opendoorsdigital.org/about';
+  for (const file of [
+    'index.html', 'listings/index.html', 'faq/index.html', 'arcade/index.html', 'lms/index.html',
+    'src/blog.html', 'stories/index.html', 'vacancies/index.html', 'audio-library/index.html', 'tools/index.html',
+  ]) {
+    const html = read(file);
+    assert.ok(html.includes('Web design by <a href="' + destination + '"'), file);
+    assert.doesNotMatch(html, /https?:\/\/nicholai\.online\b/i, file);
+  }
+});
+
+test('legacy profile routes and static fallbacks use the current portfolio', () => {
+  const destination = 'https://opendoorsdigital.org/about';
+  const redirects = JSON.parse(read('vercel.json')).redirects;
+  for (const source of ['/profile', '/profile/', '/nicholai', '/nicholai/']) {
+    assert.deepEqual(redirects.find(redirect => redirect.source === source), { source, destination, permanent: true });
+  }
+  for (const file of ['profile/index.html', 'profile/nicholai/index.html']) {
+    const html = read(file);
+    assert.ok(html.includes('url=' + destination + '"'), file);
+    assert.ok(html.includes('href="' + destination + '"'), file);
+    assert.doesNotMatch(html, /https?:\/\/nicholai\.online\b/i, file);
   }
 });
 

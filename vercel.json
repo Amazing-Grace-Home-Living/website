@@ -38,9 +38,9 @@
     }
   ],
   "redirects": [
-    { "source": "/profile", "destination": "https://nicholai.online/", "permanent": true },
-    { "source": "/profile/", "destination": "https://nicholai.online/", "permanent": true },
-    { "source": "/nicholai", "destination": "https://nicholai.online/", "permanent": true },
-    { "source": "/nicholai/", "destination": "https://nicholai.online/", "permanent": true }
+    { "source": "/profile", "destination": "https://opendoorsdigital.org/about", "permanent": true },
+    { "source": "/profile/", "destination": "https://opendoorsdigital.org/about", "permanent": true },
+    { "source": "/nicholai", "destination": "https://opendoorsdigital.org/about", "permanent": true },
+    { "source": "/nicholai/", "destination": "https://opendoorsdigital.org/about", "permanent": true }
   ]
 }

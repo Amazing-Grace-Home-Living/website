@@ -27,8 +27,7 @@ for (const name of await readdir('dist/assets/Clearwater')) {
   }
 }
 
-// The former duplicate career-profile routes now redirect to Nicholai.online
-// through vercel.json; do not copy the stale profile into the production output.
+// vercel.json and the static fallback pages send legacy portfolio routes to Open Doors Digital.
 await cp('public/downloads', 'dist/downloads', { recursive: true });
 await cp('public/downloads/NexusToolboxExtension.zip', 'dist/nexus-toolbox.zip');
 
