@@ -7,40 +7,212 @@
     {
       "source": "/robots.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/sitemap.xml",
       "headers": [
-        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/manage",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Cache-Control", "value": "private, no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
       ]
     },
     {
       "source": "/manage/:path*",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "no-referrer" },
-        { "key": "Cache-Control", "value": "private, no-store" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        }
       ]
     }
   ],
   "redirects": [
-    { "source": "/profile", "destination": "https://opendoorsdigital.org/about", "permanent": true },
-    { "source": "/profile/", "destination": "https://opendoorsdigital.org/about", "permanent": true },
-    { "source": "/nicholai", "destination": "https://opendoorsdigital.org/about", "permanent": true },
-    { "source": "/nicholai/", "destination": "https://opendoorsdigital.org/about", "permanent": true }
+    {
+      "source": "/nicholai/",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
+      "source": "/profile/",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
+      "source": "/audio-library",
+      "destination": "https://www.voiceofjesusministry.net/resources/music",
+      "permanent": true
+    },
+    {
+      "source": "/audio-library/:path*",
+      "destination": "https://www.voiceofjesusministry.net/resources/music",
+      "permanent": true
+    },
+    {
+      "source": "/arcade",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/code-matrix",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/code-matrix/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/lms",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/lms/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/stories",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/stories/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/iagg",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/iagg/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/profile",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
+      "source": "/profile/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/nicholai",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
+      "source": "/nicholai/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/toolbox",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/toolbox/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/src/blog.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/src/blog.html/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/nexus-toolbox.zip",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/nexus-toolbox.zip/:path*",
+      "destination": "/listings/",
+      "permanent": true
+    }
   ]
 }
