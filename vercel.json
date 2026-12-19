@@ -136,7 +136,7 @@
     },
     {
       "source": "/profile",
-      "destination": "/listings/",
+      "destination": "https://opendoorsdigital.org/about",
       "permanent": true
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "source": "/nicholai",
-      "destination": "/listings/",
+      "destination": "https://opendoorsdigital.org/about",
       "permanent": true
     },
     {
