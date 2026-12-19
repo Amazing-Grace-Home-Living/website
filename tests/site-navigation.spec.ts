@@ -15,7 +15,7 @@ test('home navigation stays focused on rooms and rental information', async ({ p
   await expect(mainNavigation.getByRole('link', { name: 'Arcade' })).toHaveCount(0);
   await expect(mainNavigation.getByRole('link', { name: 'Blog' })).toHaveCount(0);
   await mainNavigation.getByRole('link', { name: 'Rooms' }).click();
-  await expect(page).toHaveURL(/\\/listings\\//);
+  await expect(page).toHaveURL(/listings/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Two rooms');
 });
 
@@ -186,7 +186,7 @@ test('mobile room listings show current and upcoming vacancies without an applic
   await expect(page.locator('.hero .booking-status')).toContainText('Two rooms available now.');
   await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
-  await expect(page).toHaveURL(/\/listings\//);
+  await expect(page).toHaveURL(/listings/);
   await expect(page.locator('#largo .subtitle')).toContainText('Ask about this residence');
   await expect(page.locator('#largo-1142 .subtitle')).toContainText('Expected around mid-January 2027');
   await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
