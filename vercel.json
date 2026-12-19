@@ -75,6 +75,106 @@
   ],
   "redirects": [
     {
+      "source": "/downloads/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/downloads/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/toolbox/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/toolbox/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/iagg/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/iagg/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/stories/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/stories/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/lms/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/lms/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/code-matrix/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/code-matrix/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade/index.html",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/arcade/",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/audio-library/index.html",
+      "destination": "https://www.voiceofjesusministry.net/resources/music",
+      "permanent": true
+    },
+    {
+      "source": "/audio-library/",
+      "destination": "https://www.voiceofjesusministry.net/resources/music",
+      "permanent": true
+    },
+    {
       "source": "/nicholai/",
       "destination": "https://opendoorsdigital.org/about",
       "permanent": true
