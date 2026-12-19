@@ -4,7 +4,7 @@
 // Cloudflare serve only the managed block.
 
 export const SITE_ORIGIN = 'https://www.amazinggracehl.org';
-export const SITEMAP_LASTMOD = '2026-12-15';
+export const SITEMAP_LASTMOD = '2026-12-18';
 
 /** Indexable public routes. Profile redirects and private companion paths stay out. */
 export const PUBLIC_ROUTES = [
@@ -12,16 +12,6 @@ export const PUBLIC_ROUTES = [
   { path: '/listings/', priority: '0.9' },
   { path: '/vacancies/', priority: '0.8' },
   { path: '/faq/', priority: '0.8' },
-  { path: '/arcade/', priority: '0.6' },
-  { path: '/lms/', priority: '0.6' },
-  { path: '/stories/', priority: '0.5' },
-  { path: '/stories/a-light-in-the-window/', priority: '0.4' },
-  { path: '/stories/the-matrix-of-conscience/', priority: '0.4' },
-  { path: '/audio-library/', priority: '0.5' },
-  { path: '/src/blog.html', priority: '0.5' },
-  { path: '/toolbox/', priority: '0.4' },
-  { path: '/tools/', priority: '0.4' },
-  { path: '/workspace/', priority: '0.3' },
   { path: '/privacy/', priority: '0.3' },
 ];
 
@@ -80,7 +70,7 @@ export function lodgingJsonLd() {
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/assets/home/site-icon.webp`,
         email: 'info@amazinggracehl.org',
-        description: 'Amazing Grace Home Living publishes room information for residences in Tampa Bay, along with community learning and media resources on this website.',
+        description: 'Amazing Grace Home Living provides information about rooms for rent in Tampa Bay.',
       },
       {
         '@type': ['LodgingBusiness', 'LocalBusiness'],

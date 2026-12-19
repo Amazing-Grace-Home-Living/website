@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('home navigation, rental content and article link work', async ({ page }) => {
+test('home navigation stays focused on rooms and rental information', async ({ page }) => {
   const home = await page.goto('/');
   expect(home?.status()).toBe(200);
   await expect(page).toHaveTitle(/Amazing Grace Home Living/);
@@ -10,27 +10,26 @@ test('home navigation, rental content and article link work', async ({ page }) =
   await expect(page.getByRole('heading', { name: /Explore. Compare./ })).toHaveCount(0);
 
   const mainNavigation = page.getByRole('navigation', { name: 'Main navigation' });
-  await mainNavigation.getByText('Resources', { exact: true }).click();
-  const blog = mainNavigation.getByRole('link', { name: 'Blog', exact: true });
-  await expect(blog).toBeVisible();
-  await expect(blog).toHaveAttribute('href', '/src/blog.html');
-  const [response] = await Promise.all([
-    page.waitForResponse(response => new URL(response.url()).pathname === '/src/blog.html'),
-    blog.click()
-  ]);
-  expect(response.status()).toBe(200);
+  await expect(mainNavigation.getByRole('link', { name: 'Rooms' })).toBeVisible();
+  await expect(mainNavigation.getByRole('link', { name: 'FAQ' })).toBeVisible();
+  await expect(mainNavigation.getByRole('link', { name: 'Arcade' })).toHaveCount(0);
+  await expect(mainNavigation.getByRole('link', { name: 'Blog' })).toHaveCount(0);
+  await mainNavigation.getByRole('link', { name: 'Rooms' }).click();
+  await expect(page).toHaveURL(/listings/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Two rooms');
 });
 
-test('mobile menu reveals all important site sections', async ({ page }) => {
+test('mobile menu contains only property site sections', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
   const toggle = menu.getByLabel('Open navigation menu');
   await toggle.focus();
   await page.keyboard.press('Enter');
-  await expect(menu.getByRole('link', { name: 'Blog' })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Arcade' })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Nexus Toolbox' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Rooms' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'FAQ' })).toBeVisible();
+  await expect(menu.getByRole('link', { name: 'Blog' })).toHaveCount(0);
+  await expect(menu.getByRole('link', { name: 'Library' })).toHaveCount(0);
   const aboutLink = menu.getByRole('link', { name: 'About Us' });
   await aboutLink.focus();
   await page.keyboard.press('Escape');
@@ -187,7 +186,7 @@ test('mobile room listings show current and upcoming vacancies without an applic
   await expect(page.locator('.hero .booking-status')).toContainText('Two rooms available now.');
   await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
-  await expect(page).toHaveURL(/\/listings\//);
+  await expect(page).toHaveURL(/listings/);
   await expect(page.locator('#largo .subtitle')).toContainText('Ask about this residence');
   await expect(page.locator('#largo-1142 .subtitle')).toContainText('Expected around mid-January 2027');
   await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
