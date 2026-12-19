@@ -75,6 +75,16 @@
   ],
   "redirects": [
     {
+      "source": "/nicholai/",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
+      "source": "/profile/",
+      "destination": "https://opendoorsdigital.org/about",
+      "permanent": true
+    },
+    {
       "source": "/audio-library",
       "destination": "https://www.voiceofjesusministry.net/resources/music",
       "permanent": true
