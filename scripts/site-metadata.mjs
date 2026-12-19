@@ -70,7 +70,7 @@ export function lodgingJsonLd() {
         url: `${SITE_ORIGIN}/`,
         logo: `${SITE_ORIGIN}/assets/home/site-icon.webp`,
         email: 'info@amazinggracehl.org',
-        description: 'Amazing Grace Home Living publishes room information for residences in Tampa Bay, and provides information about rooms for rent in Tampa Bay.',
+        description: 'Amazing Grace Home Living provides information about rooms for rent in Tampa Bay.',
       },
       {
         '@type': ['LodgingBusiness', 'LocalBusiness'],
