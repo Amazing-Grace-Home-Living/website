@@ -187,8 +187,8 @@ test('mobile room listings show current and upcoming vacancies without an applic
   await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
   await expect(page).toHaveURL(/listings/);
-  await expect(page.locator('#largo .subtitle')).toContainText('Ask about this residence');
-  await expect(page.locator('#largo-1142 .subtitle')).toContainText('Expected around mid-January 2027');
+  await expect(page.locator('#largo .subtitle')).toContainText('House for rent · Available December 30, 2026');
+  await expect(page.locator('#largo-1142 .subtitle')).toContainText('Available December 30, 2026');
   await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
   await expect(page.locator('#tampa')).toContainText('$1,700 to move in');
   await expect(page.locator('#clearwater')).toContainText('$1,500 to move in');
