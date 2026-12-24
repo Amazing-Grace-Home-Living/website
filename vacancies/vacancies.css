@@ -12,3 +12,6 @@
 .inquiry .check input { width: auto; margin-top: 4px; }
 .hp { position: absolute; left: -9999px; height: 1px; overflow: hidden; }
 #inquiry-status { min-height: 1.4em; }
+
+.inquiry form[hidden] { display: none; }
+.inquiry button:disabled { opacity: .55; cursor: not-allowed; }

@@ -43,8 +43,9 @@
   <section class="inquiry" id="inquiry" aria-labelledby="inquiry-title">
     <p class="kicker">INQUIRY</p>
     <h2 id="inquiry-title">Ask about a published room.</h2>
-    <p>This form is stored for the property office so they can reply. It does not reserve a room. Do not send funds before availability and terms are confirmed.</p>
-    <form id="vacancy-form">
+    <p>When the vacancy board is connected and has published rooms, this form sends inquiries to the property office. It does not reserve a room. Do not send funds before availability and terms are confirmed.</p>
+    <p id="inquiry-fallback">For current availability or an alternative way to contact the office, <a class="text-link" href="/listings/#availability">use the Rooms inquiry information</a>.</p>
+    <form id="vacancy-form" hidden>
       <div class="hp" aria-hidden="true">
         <label for="company">Company website</label>
         <input id="company" name="company" tabindex="-1" autocomplete="off">
@@ -60,7 +61,7 @@
       <label for="inquiry-message">Message</label>
       <textarea id="inquiry-message" name="message" required maxlength="2000"></textarea>
       <label class="check"><input id="inquiry-consent" name="consent" type="checkbox" required> I understand this inquiry does not reserve a room.</label>
-      <button type="submit">Send inquiry</button>
+      <button type="submit" disabled>Send inquiry</button>
       <p id="inquiry-status" role="status"></p>
     </form>
   </section>
