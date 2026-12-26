@@ -206,9 +206,14 @@
           <label for="inquiry-confirm">I understand availability is subject to confirmation and this inquiry does not reserve a room.</label>
         </div>
         <button type="submit">Email an availability inquiry</button>
+        <button type="button" class="inquiry-copy" data-inquiry-copy hidden>Copy inquiry</button>
+        <div class="inquiry-field" data-inquiry-draft hidden>
+          <label for="inquiry-draft">Copy this draft into your email or webmail</label>
+          <textarea id="inquiry-draft" data-inquiry-draft-text rows="8" readonly></textarea>
+        </div>
         <p class="inquiry-status" data-inquiry-status role="status"></p>
       </form>
-      <p class="inquiry-note">Nothing is stored on this website. The message opens in your email app, addressed to <a href="mailto:info@amazinggracehl.org?subject=Room%20availability%20inquiry">info@amazinggracehl.org</a>. The same form is on the <a href="/listings/#availability">listings page</a>.</p>
+      <p class="inquiry-note">Nothing is stored on this website. The message opens in your email app, addressed to <a href="mailto:info@amazinggracehl.org?subject=Room%20availability%20inquiry" data-inquiry-email-link>info@amazinggracehl.org</a>. If your email app does not open, use Copy inquiry when available and send it yourself in webmail. The same form is on the <a href="/listings/#availability">listings page</a>.</p>
     </section>
   </main>
   <footer>
