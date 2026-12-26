@@ -4,13 +4,15 @@
 // Cloudflare serve only the managed block.
 
 export const SITE_ORIGIN = 'https://www.amazinggracehl.org';
-export const SITEMAP_LASTMOD = '2026-12-18';
+export const SITEMAP_LASTMOD = '2026-12-26';
 
-/** Indexable public routes. Profile redirects and private companion paths stay out. */
+/**
+ * Indexable public routes. Profile redirects and private companion paths stay out.
+ * /vacancies/ stays out until its board loads in production.
+ */
 export const PUBLIC_ROUTES = [
   { path: '/', priority: '1.0' },
   { path: '/listings/', priority: '0.9' },
-  { path: '/vacancies/', priority: '0.8' },
   { path: '/faq/', priority: '0.8' },
   { path: '/privacy/', priority: '0.3' },
 ];
@@ -78,7 +80,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Tampa',
         url: `${SITE_ORIGIN}/listings/#tampa`,
         image: `${SITE_ORIGIN}/assets/Tampa/IMG_5972.jpg`,
-        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Available now at $850 per month with utilities included. Move-in is $1,700: $850 for the first month and $850 for the security deposit. Described as near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
+        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Available now at $850 per month with utilities included. Move-in is $1,700: $850 for the first month and $850 for the security deposit. Near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '926 E Poinsettia Ave',
@@ -101,7 +103,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Clearwater',
         url: `${SITE_ORIGIN}/listings/#clearwater`,
         image: `${SITE_ORIGIN}/assets/Clearwater/Kitchen.jpg`,
-        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Available now at $750 per month with utilities included. Move-in is $1,500: $750 for the first month and $750 for the security deposit. The homepage describes this residence as 10 minutes to the beach.',
+        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Available now at $750 per month with utilities included. Move-in is $1,500: $750 for the first month and $750 for the security deposit. 10 minutes to the beach.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '118 S San Remo Ave',
