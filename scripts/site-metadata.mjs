@@ -4,7 +4,7 @@
 // Cloudflare serve only the managed block.
 
 export const SITE_ORIGIN = 'https://www.amazinggracehl.org';
-export const SITEMAP_LASTMOD = '2026-12-23';
+export const SITEMAP_LASTMOD = '2026-12-26';
 
 /**
  * Indexable public routes. Profile redirects and private companion paths stay out.
