@@ -80,7 +80,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Tampa',
         url: `${SITE_ORIGIN}/listings/#tampa`,
         image: `${SITE_ORIGIN}/assets/Tampa/IMG_5972.jpg`,
-        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Available now at $850 per month with utilities included. Move-in is $1,700: $850 for the first month and $850 for the security deposit. Near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
+        description: 'Unfurnished private room at 926 E Poinsettia Ave, Tampa, FL. Available now at $800 per month with utilities included. Move-in is $1,600: $800 for the first month and $800 for the security deposit. Near Tampa Airport and universities, with easy access to Dale Mabry, USF, and UT. Month to month with 30-day notice.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '926 E Poinsettia Ave',
