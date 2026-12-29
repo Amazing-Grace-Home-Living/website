@@ -220,7 +220,7 @@ test('Marketplace and Zillow packs do not call those networks', async () => {
   assert.equal(pack.data.postingApi, false);
   assert.equal(pack.data.deepLink, 'https://www.facebook.com/marketplace/create/rental');
   assert.match(pack.data.title, /926 E Poinsettia Ave/);
-  assert.match(pack.data.priceLabel, /\$850/);
+  assert.match(pack.data.priceLabel, /\$800/);
   const zillow = await call(application, 'GET', '/api/pms/feeds/zillow', { cookie });
   assert.match(zillow.body, /926 E Poinsettia Ave/);
   assert.doesNotMatch(zillow.body, /Staff training|1142 · Largo|PRIVATE/);
@@ -335,5 +335,5 @@ test('preview paths stay on public site files', () => {
   assert.doesNotMatch(manage, /audio-library/);
   const vacancies = readFileSync(new URL('../vacancies/index.html', import.meta.url), 'utf8');
   assert.match(vacancies, /href="\/listings\/"/);
-  assert.doesNotMatch(vacancies, /\$850|\$750/);
+  assert.doesNotMatch(vacancies, /\$800|\$750/);
 });
