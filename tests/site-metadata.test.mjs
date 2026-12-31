@@ -146,3 +146,13 @@ test('the loaded logo is a same-size WebP smaller than the PNG', () => {
     assert.doesNotMatch(html, /\/assets\/logo\.png/);
   }
 });
+
+test('the public build leaves out the archived recordings and retired sections redirect', () => {
+  const build = read('scripts/build.mjs');
+  assert.match(build, /'assets\/audio', 'assets\/music', 'assets\/Apps'/);
+  assert.doesNotMatch(build.match(/for \(const path of \[([^\]]+)\]/)[1], /audio-library/);
+  const sources = new Set(JSON.parse(read('vercel.json')).redirects.map(redirect => redirect.source));
+  for (const section of ['arcade', 'code-matrix', 'lms', 'stories', 'iagg', 'toolbox', 'tools', 'workspace', 'audio-library', 'src/game']) {
+    assert.ok(sources.has(`/${section}/:path(.*)`), section);
+  }
+});

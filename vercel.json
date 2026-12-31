@@ -333,6 +333,56 @@
       "source": "/nexus-toolbox.zip/:path*",
       "destination": "/listings/",
       "permanent": true
+    },
+    {
+      "source": "/arcade/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/code-matrix/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/lms/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/stories/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/iagg/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/toolbox/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/workspace/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/src/game/:path(.*)",
+      "destination": "/listings/",
+      "permanent": true
+    },
+    {
+      "source": "/audio-library/:path(.*)",
+      "destination": "https://www.voiceofjesusministry.net/resources/music",
+      "permanent": true
     }
   ]
 }
