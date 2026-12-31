@@ -80,6 +80,10 @@ test('current vacancies show their status and move-in costs', () => {
   }
   assert.match(faq, /security deposit of half a month’s rent, and a \$40 screening fee: \$1,165, \$1,240, and \$1,502\.50/);
   assert.match(faq, /\$3,200 to move in, which includes a \$1,050 deposit and a \$50 application fee/);
+  for (const html of [tampaListing, clearwaterListing, largo1142, largo1144]) {
+    assert.match(html, /Each pet is an extra \$250, nonrefundable\./);
+  }
+  assert.equal(faq.match(/Dogs and cats are allowed at all four residences\. Each pet is an extra \$250, nonrefundable/g)?.length, 2);
   assert.doesNotMatch(listings + faq, /equal(s)? (to )?one month’s rent/);
   assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
 });
