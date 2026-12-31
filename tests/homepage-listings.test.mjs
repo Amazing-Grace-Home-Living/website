@@ -59,7 +59,7 @@ test('current vacancies show their status and move-in costs', () => {
   assert.match(homepage, /Three rooms and a house available now/);
   assert.doesNotMatch(homepage + listings + faq, /upcoming|available December 30/i);
   for (const [html, monthly, total] of [
-    [tampaHome, '800', '1,600'], [tampaListing, '800', '1,600'],
+    [tampaHome, '800', '1,240'], [tampaListing, '800', '1,240'],
     [clearwaterHome, '750', '1,165'], [clearwaterListing, '750', '1,165'],
   ]) {
     assert.ok(html);
@@ -69,16 +69,17 @@ test('current vacancies show their status and move-in costs', () => {
     assert.match(html, /security deposit/);
   }
   assert.ok(largo1142 && largo1144);
-  assert.match(largo1142, /1142 · Largo[\s\S]*?Room available now[\s\S]*?\$975[\s\S]*?\$1,950/);
+  assert.match(largo1142, /1142 · Largo[\s\S]*?Room available now[\s\S]*?\$975[\s\S]*?\$1,502\.50[\s\S]*?\$487\.50 security deposit/);
   assert.match(largo1144, /House available now/);
   assert.match(largo1144, /1144 7th St · Largo/);
-  assert.match(largo1144, /\$2,100[\s\S]*?Application fee: \$50[\s\S]*?\$4,200[\s\S]*?\$2,100 security deposit/);
-  assert.match(largo1144, /application fee is separate/i);
+  assert.match(largo1144, /\$2,100[\s\S]*?Application fee: \$50[\s\S]*?\$3,200[\s\S]*?\$1,050 security deposit \+ \$50 application fee/);
+  assert.doesNotMatch(largo1144, /application fee is separate/i);
   for (const html of [listings, faq]) {
     assert.match(html, /<option>1142 · Largo<\/option>/);
     assert.match(html, /<option>As soon as possible<\/option>/);
   }
-  assert.match(faq, /In Clearwater move-in is \$1,165: \$750 first month’s rent, a \$375 deposit \(half a month’s rent\), and a \$40 screening fee/);
-  assert.match(faq, /In Tampa and at 1142 the deposit equals one month’s rent, so move-in is \$1,600 and \$1,950/);
+  assert.match(faq, /security deposit of half a month’s rent, and a \$40 screening fee: \$1,165, \$1,240, and \$1,502\.50/);
+  assert.match(faq, /\$3,200 to move in, which includes a \$1,050 deposit and a \$50 application fee/);
+  assert.doesNotMatch(listings + faq, /equal(s)? (to )?one month’s rent/);
   assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
 });
