@@ -60,7 +60,7 @@ test('current vacancies show their status and move-in costs', () => {
   assert.doesNotMatch(homepage + listings + faq, /upcoming|available December 30/i);
   for (const [html, monthly, total] of [
     [tampaHome, '800', '1,600'], [tampaListing, '800', '1,600'],
-    [clearwaterHome, '750', '1,500'], [clearwaterListing, '750', '1,500'],
+    [clearwaterHome, '750', '1,125'], [clearwaterListing, '750', '1,125'],
   ]) {
     assert.ok(html);
     assert.match(html, /Room available now/);
@@ -78,6 +78,7 @@ test('current vacancies show their status and move-in costs', () => {
     assert.match(html, /<option>1142 · Largo<\/option>/);
     assert.match(html, /<option>As soon as possible<\/option>/);
   }
-  assert.match(faq, /security deposit equal to one month’s rent: \$1,500, \$1,600, and \$1,950/);
+  assert.match(faq, /In Clearwater the deposit is half a month’s rent, \$375, so move-in is \$1,125/);
+  assert.match(faq, /In Tampa and at 1142 it equals one month’s rent, so move-in is \$1,600 and \$1,950/);
   assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
 });

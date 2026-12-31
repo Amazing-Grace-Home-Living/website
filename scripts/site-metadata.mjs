@@ -103,7 +103,7 @@ export function lodgingJsonLd() {
         name: 'Amazing Grace Home Living — Clearwater',
         url: `${SITE_ORIGIN}/listings/#clearwater`,
         image: `${SITE_ORIGIN}/assets/Clearwater/Kitchen.jpg`,
-        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Available now at $750 per month with utilities included. Move-in is $1,500: $750 for the first month and $750 for the security deposit. 10 minutes to the beach.',
+        description: 'Unfurnished private room at 118 S San Remo Ave, Clearwater, FL. Available now at $750 per month with utilities included. Move-in is $1,125: $750 for the first month and $375 for the security deposit. 10 minutes to the beach.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: '118 S San Remo Ave',
