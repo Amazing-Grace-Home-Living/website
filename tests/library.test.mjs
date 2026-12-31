@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
 test('story editions retain their chapter structure and source credits', async () => {
  const data = JSON.parse(await readFile('stories/library.json', 'utf8'));
  assert.equal(data.entries.length, 2);
@@ -11,13 +10,9 @@ test('story editions retain their chapter structure and source credits', async (
   assert.ok(html.includes('Sheila Garcia')); assert.ok(!html.includes('Coming soon'));
  }
 });
-test('all twenty media files match the preserved source hashes and have download links', async () => {
- const { files } = JSON.parse(await readFile('audio-library/catalog.json', 'utf8'));
- const page = await readFile('audio-library/index.html', 'utf8');
- assert.equal(files.length, 20);
- for (const file of files) {
-  const data = await readFile(file.path);
-  assert.equal(createHash('sha256').update(data).digest('hex'), file.sha256);
-  assert.ok(page.includes(`href="../${file.path}" download`));
+test('the removed recordings stay out of the repository', async () => {
+ for (const directory of ['audio-library', 'assets/audio', 'assets/music']) {
+  const names = await readdir(directory, { recursive: true }).catch(error => { if (error.code === 'ENOENT') return []; throw error; });
+  assert.deepEqual(names.filter(name => /\.(mp3|mid|midi|zip|wav|ogg|m4a|flac)$/i.test(name)), [], directory);
  }
 });
