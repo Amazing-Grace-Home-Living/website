@@ -126,7 +126,7 @@ try {
   await page.goto('http://127.0.0.1:4174/listings/');
   assert.equal(await page.locator('.listing').count(), 2);
   assert.equal(await page.locator('#clearwater').count(), 1);
-  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /two rooms available now/i);
+  assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /room \$800\/month/i);
   assert.match(await page.locator('#tampa .booking-status').textContent(), /Room available now/);
   assert.match(await page.locator('#clearwater .booking-status').textContent(), /room available now/i);
   assert.equal(await page.locator('.listing a[href*="pid="]').count(), 0);

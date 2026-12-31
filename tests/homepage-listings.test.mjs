@@ -10,7 +10,7 @@ test('single-column hero has a clear room-listings call to action without duplic
   assert.ok(hero, 'homepage hero exists');
   assert.match(hero, /class="hero-content"/);
   assert.match(hero, /Room to live\./);
-  assert.match(hero, /Explore our Tampa and Clearwater properties/);
+  assert.match(hero, /Explore our Tampa, Clearwater and Largo properties/);
   assert.match(hero, /href="\/listings\/"/, 'hero directs visitors to room listings');
   assert.doesNotMatch(hero, /<img\s|class="hero-visual/, 'no duplicate photos or removed promotional tile in hero');
   const styles = readFileSync(new URL('../src/home.css', import.meta.url), 'utf8');
@@ -47,7 +47,7 @@ test('build reads curated Clearwater gallery rather than including every asset',
 });
 
 
-test('current vacancies and upcoming Largo room show distinct status and move-in costs', () => {
+test('current vacancies show their status and move-in costs', () => {
   const tampaHome = homepage.match(/<section class="featured" aria-labelledby="featured-title">([\s\S]*?)<\/section>/)?.[1];
   const clearwaterHome = homepage.match(/<section class="featured" id="clearwater-featured"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   const tampaListing = listings.match(/<article class="listing" id="tampa">([\s\S]*?)<!-- TAMPA_SECTION_START -->/)?.[1];
@@ -56,7 +56,8 @@ test('current vacancies and upcoming Largo room show distinct status and move-in
   const largo1144 = listings.match(/<article class="listing" id="largo">([\s\S]*?)<\/article>/)?.[1];
   const faq = readFileSync(new URL('../faq/index.html', import.meta.url), 'utf8');
 
-  assert.match(homepage, /Two rooms available now/);
+  assert.match(homepage, /Three rooms and a house available now/);
+  assert.doesNotMatch(homepage + listings + faq, /upcoming|available December 30/i);
   for (const [html, monthly, total] of [
     [tampaHome, '800', '1,600'], [tampaListing, '800', '1,600'],
     [clearwaterHome, '750', '1,500'], [clearwaterListing, '750', '1,500'],
@@ -68,13 +69,13 @@ test('current vacancies and upcoming Largo room show distinct status and move-in
     assert.match(html, /security deposit/);
   }
   assert.ok(largo1142 && largo1144);
-  assert.match(largo1142, /1142 · Largo[\s\S]*?December 30, 2026[\s\S]*?Available December 30[\s\S]*?\$975[\s\S]*?\$1,950/);
-  assert.doesNotMatch(largo1142 + largo1144, /available now/i);
+  assert.match(largo1142, /1142 · Largo[\s\S]*?Room available now[\s\S]*?\$975[\s\S]*?\$1,950/);
+  assert.match(largo1144, /House available now/);
   assert.match(largo1144, /1144 7th St · Largo/);
   assert.match(largo1144, /\$2,100[\s\S]*?Application fee: \$50[\s\S]*?\$4,200[\s\S]*?\$2,100 security deposit/);
   assert.match(largo1144, /application fee is separate/i);
   for (const html of [listings, faq]) {
-    assert.match(html, /<option>1142 · Largo \(upcoming\)<\/option>/);
+    assert.match(html, /<option>1142 · Largo<\/option>/);
     assert.match(html, /<option>As soon as possible<\/option>/);
   }
   assert.match(faq, /security deposit equal to one month’s rent: \$1,500, \$1,600, and \$1,950/);

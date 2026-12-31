@@ -16,7 +16,7 @@ test('home navigation stays focused on rooms and rental information', async ({ p
   await expect(mainNavigation.getByRole('link', { name: 'Blog' })).toHaveCount(0);
   await mainNavigation.getByRole('link', { name: 'Rooms' }).click();
   await expect(page).toHaveURL(/listings/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Two rooms');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Three rooms and a house');
 });
 
 test('mobile menu contains only property site sections', async ({ page }) => {
@@ -180,15 +180,15 @@ test('Intune course is discoverable and local progress survives a reload', async
 });
 
 
-test('mobile room listings show current and upcoming vacancies without an application link', async ({ page }) => {
+test('mobile room listings show current vacancies without an application link', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await expect(page.locator('.hero .booking-status')).toContainText('Two rooms available now.');
+  await expect(page.locator('.hero .booking-status')).toContainText('Three rooms and a house available now.');
   await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
   await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
   await expect(page).toHaveURL(/listings/);
-  await expect(page.locator('#largo .subtitle')).toContainText('House for rent · Available December 30, 2026');
-  await expect(page.locator('#largo-1142 .subtitle')).toContainText('Available December 30, 2026');
+  await expect(page.locator('#largo .subtitle')).toContainText('House for rent');
+  await expect(page.locator('#largo-1142 .subtitle')).toContainText('Room for rent');
   await expect(page.locator('#largo-1142')).toContainText('$1,950 to move in');
   await expect(page.locator('#tampa')).toContainText('$1,600 to move in');
   await expect(page.locator('#clearwater')).toContainText('$1,500 to move in');
