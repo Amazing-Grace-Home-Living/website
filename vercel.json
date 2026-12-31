@@ -75,6 +75,26 @@
   ],
   "redirects": [
     {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/ministry",
+      "destination": "https://www.voiceofjesusministry.net/",
+      "permanent": true
+    },
+    {
+      "source": "/ministry/",
+      "destination": "https://www.voiceofjesusministry.net/",
+      "permanent": true
+    },
+    {
       "source": "/downloads/index.html",
       "destination": "/listings/",
       "permanent": true
