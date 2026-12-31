@@ -44,20 +44,12 @@ test('learning hub jump links and Intune mobile navigation remain keyboard acces
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-test('audio library has labelled recording controls and MIDI links on mobile and desktop', async ({ page }) => {
-  for (const width of [320, 1440]) {
-    await page.setViewportSize({ width, height: 850 });
-    await page.goto('/audio-library/');
-    const main = page.getByRole('main');
-    await expect(main.getByRole('heading', { name: 'Music & Audio' })).toBeVisible();
-    await expect(main.locator('audio[aria-labelledby]')).toHaveCount(6);
-    await expect(main.getByRole('region', { name: 'MIDI archive' }).getByRole('link')).toHaveCount(14);
-    await expect(main.getByRole('link', { name: 'Match Maker' })).toHaveCount(0);
-    const firstFile = main.getByRole('link', { name: 'Download Badge MP3' });
-    const href = new URL(await firstFile.getAttribute('href') || '', page.url()).pathname;
-    expect((await page.request.get(href)).ok()).toBe(true);
-    await main.getByRole('navigation', { name: 'Audio library sections' }).getByRole('link', { name: 'MIDI downloads' }).click();
-    await expect(page).toHaveURL(/#midi$/);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+test('archived recordings and console drafts are not published', async ({ page }) => {
+  for (const path of ['/audio-library/', '/audio-library/catalog.json', '/assets/audio/victory.mp3', '/assets/audio/badge.mp3', '/assets/Apps/Firebase-sync.js']) {
+    expect((await page.request.get(path)).status(), path).toBe(404);
+  }
+  // The pictures the rental pages use are still published.
+  for (const path of ['/assets/home/site-icon.webp', '/assets/Tampa/Bedroom.webp', '/assets/Clearwater/Room.jpg']) {
+    expect((await page.request.get(path)).ok(), path).toBe(true);
   }
 });
