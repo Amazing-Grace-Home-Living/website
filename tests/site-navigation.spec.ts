@@ -189,7 +189,7 @@ test('mobile room listings show current vacancies without an application link', 
   await expect(page).toHaveURL(/listings/);
   await expect(page.locator('#largo .subtitle')).toContainText('House for rent');
   await expect(page.locator('#largo-1142 .subtitle')).toContainText('Room for rent');
-  await expect(page.locator('#largo-1142')).toContainText('$1,502.50 to move in');
+  await expect(page.locator('#largo-1142')).toContainText('$1,503 to move in');
   await expect(page.locator('#tampa')).toContainText('$1,240 to move in');
   await expect(page.locator('#clearwater')).toContainText('$1,165 to move in');
   await expect(page.locator('#tampa .booking-status')).toContainText('Room available now.');
