@@ -42,7 +42,7 @@ test('mobile menu contains only property site sections', async ({ page }) => {
   await expect(page).toHaveURL(/#about$/);
 });
 
-for (const route of ['/arcade/', '/lms/', '/audio-library/', '/toolbox/', '/faq/']) {
+for (const route of ['/arcade/', '/lms/', '/toolbox/', '/faq/']) {
   test(`${route} renders on a narrow viewport`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     const response = await page.goto(route);

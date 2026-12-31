@@ -112,17 +112,8 @@ try {
     await page.goto(href); assert.equal(await page.locator('article section').count(), href.includes('the-matrix-of-conscience') ? 1 : 6);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  await page.goto('http://127.0.0.1:4174/audio-library/');
-  assert.equal(await page.locator('audio').count(), 6);
-  assert.equal(await page.locator('a[download]').count(), 20);
-  for (const href of await page.locator('a[download]').evaluateAll(a => a.map(x => x.href))) {
-    const response = await page.request.get(href); assert.equal(response.status(), 200);
-    assert.ok(response.headers()['content-type'].startsWith('audio/'));
-  }
-  const downloadReady = page.waitForEvent('download');
-  await page.locator('a[download]').first().click(); const download = await downloadReady;
-  assert.match(download.suggestedFilename(), /\.mp3$/); await download.cancel();
-  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  // The archived recordings stay in the repository but are not published.
+  assert.equal((await page.request.get('http://127.0.0.1:4174/audio-library/')).status(), 404);
   await page.goto('http://127.0.0.1:4174/listings/');
   assert.equal(await page.locator('.listing').count(), 2);
   assert.equal(await page.locator('#clearwater').count(), 1);
