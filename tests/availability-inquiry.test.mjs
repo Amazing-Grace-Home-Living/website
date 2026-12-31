@@ -7,7 +7,7 @@ const script = readFileSync(new URL('../src/availability-inquiry.js', import.met
 const properties = [
   ['tampa', '926 E Poinsettia Ave, Tampa'],
   ['clearwater', '118 S San Remo Ave, Clearwater'],
-  ['largo-1142', '1142 · Largo (upcoming)'],
+  ['largo-1142', '1142 · Largo'],
   ['largo', '1144 · Largo'],
 ];
 const emptyMailto = 'mailto:info@amazinggracehl.org?subject=Room%20availability%20inquiry';
@@ -108,7 +108,7 @@ test('copy uses same text and leaves navigation alone', async () => {
   assert.equal(f.location.href, original);
   const text = f.calls.at(-1);
   assert.ok(text.startsWith('To: info@amazinggracehl.org\r\nSubject: Room availability inquiry\r\n\r\n'));
-  assert.match(text, /Property: 1142 · Largo \(upcoming\)/);
+  assert.match(text, /Property: 1142 · Largo/);
   assert.equal(text.split('\r\n\r\n').slice(1).join('\r\n\r\n'), new URL(f.emailLink.href).searchParams.get('body'));
   assert.equal(f.fallback.hidden, true);
   assert.match(f.status.textContent, /Inquiry copied/);

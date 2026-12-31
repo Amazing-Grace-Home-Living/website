@@ -6,7 +6,7 @@ const EMPTY_MAILTO = `mailto:${ADDRESS}?subject=${encodeURIComponent(SUBJECT)}`;
 const PROPERTY_VALUES = new Map([
   ['tampa', '926 E Poinsettia Ave, Tampa'],
   ['clearwater', '118 S San Remo Ave, Clearwater'],
-  ['largo-1142', '1142 · Largo (upcoming)'],
+  ['largo-1142', '1142 · Largo'],
   ['largo', '1144 · Largo'],
 ]);
 

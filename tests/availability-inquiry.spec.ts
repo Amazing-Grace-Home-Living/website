@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const properties = [
   ['Ask about the Tampa room', '926 E Poinsettia Ave, Tampa'],
   ['Ask about the Clearwater room', '118 S San Remo Ave, Clearwater'],
-  ['Ask about 1142 in Largo', '1142 · Largo (upcoming)'],
+  ['Ask about 1142 in Largo', '1142 · Largo'],
   ['Ask about 1144 in Largo', '1144 · Largo'],
 ];
 
@@ -76,7 +76,7 @@ for (const width of [375, 1280]) {
     const draft = form.getByLabel('Copy this draft into your email or webmail');
     await expect(draft).toBeVisible();
     await expect(draft).toBeFocused();
-    await expect(draft).toHaveValue(/Property: 1142 · Largo \(upcoming\)/);
+    await expect(draft).toHaveValue(/Property: 1142 · Largo/);
     expect(await draft.evaluate((node: HTMLTextAreaElement) => node.readOnly && node.selectionStart === 0 && node.selectionEnd === node.value.length)).toBe(true);
     await form.getByLabel('Note (optional)').fill('Edited note');
     await expect(draft).toBeHidden();
