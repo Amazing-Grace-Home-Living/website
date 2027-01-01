@@ -50,8 +50,8 @@ test('build reads curated Clearwater gallery rather than including every asset',
 test('current vacancies show their status and move-in costs', () => {
   const tampaHome = homepage.match(/<section class="featured" aria-labelledby="featured-title">([\s\S]*?)<\/section>/)?.[1];
   const clearwaterHome = homepage.match(/<section class="featured" id="clearwater-featured"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  const tampaListing = listings.match(/<article class="listing" id="tampa">([\s\S]*?)<!-- TAMPA_SECTION_START -->/)?.[1];
-  const clearwaterListing = listings.match(/<article class="listing" id="clearwater">([\s\S]*?)<!-- CLEARWATER_SECTION_START -->/)?.[1];
+  const tampaListing = listings.match(/<article class="listing" id="tampa">([\s\S]*?)<\/article>/)?.[1];
+  const clearwaterListing = listings.match(/<article class="listing" id="clearwater">([\s\S]*?)<\/article>/)?.[1];
   const largo1142 = listings.match(/<article class="listing" id="largo-1142">([\s\S]*?)<\/article>/)?.[1];
   const largo1144 = listings.match(/<article class="listing" id="largo">([\s\S]*?)<\/article>/)?.[1];
   const faq = readFileSync(new URL('../faq/index.html', import.meta.url), 'utf8');
@@ -66,15 +66,15 @@ test('current vacancies show their status and move-in costs', () => {
     assert.match(html, /Room available now/);
     assert.ok(html.includes('$' + monthly), 'show monthly rent');
     assert.ok(html.includes('$' + total), 'show total move-in cost');
-    assert.match(html, /security deposit/);
+    assert.match(html, /security deposit/i);
   }
   assert.ok(largo1142 && largo1144);
-  assert.match(largo1142, /1142 · Largo[\s\S]*?Room available now[\s\S]*?\$975[\s\S]*?\$1,503[\s\S]*?\$488 security deposit/);
+  assert.match(largo1142, /1142 · Largo[\s\S]*?Room available now[\s\S]*?\$975[\s\S]*?\$1,503[\s\S]*?Security deposit<\/dt><dd>\$488</);
   assert.match(largo1142, /Open from January 1, 2027/);
   assert.match(largo1142, /its own bathroom, in a home with 2 bathrooms/);
   assert.match(largo1144, /House available now/);
   assert.match(largo1144, /1144 7th St · Largo/);
-  assert.match(largo1144, /\$2,100[\s\S]*?Application fee: \$50[\s\S]*?\$3,200[\s\S]*?\$1,050 security deposit \+ \$50 application fee/);
+  assert.match(largo1144, /\$2,100[\s\S]*?\$3,200[\s\S]*?Security deposit<\/dt><dd>\$1,050<[\s\S]*?Application fee<\/dt><dd>\$50</);
   assert.doesNotMatch(largo1144, /application fee is separate/i);
   for (const html of [listings, faq]) {
     assert.match(html, /<option>1142 · Largo<\/option>/);
@@ -88,4 +88,38 @@ test('current vacancies show their status and move-in costs', () => {
   assert.equal(faq.match(/Dogs and cats are allowed at all four residences\. Each pet is an extra \$250, nonrefundable/g)?.length, 2);
   assert.doesNotMatch(listings + faq, /equal(s)? (to )?one month’s rent/);
   assert.doesNotMatch(homepage + listings + faq, /previously advertised rate|ApplyNow\.aspx|Apply for Tampa/);
+});
+
+test('the four homes show the same rent and move-in total in every summary', () => {
+  const cards = listings.match(/<ul class="home-cards">([\s\S]*?)<\/ul>/)?.[1];
+  const strip = homepage.match(/<ul class="price-strip">([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(cards && strip);
+  for (const [id, rent, total] of [
+    ['tampa', '$800', '$1,240'], ['clearwater', '$750', '$1,165'],
+    ['largo-1142', '$975', '$1,503'], ['largo', '$2,100', '$3,200'],
+  ]) {
+    const card = cards.split('</li>').find(item => item.includes(`href="#${id}"`));
+    const chip = strip.split('</li>').find(item => item.includes(`href="/listings/#${id}"`));
+    const details = listings.match(new RegExp(`<article class="listing" id="${id}">([\\s\\S]*?)</article>`))?.[1];
+    assert.ok(card && chip && details, id);
+    for (const html of [card, chip, details]) assert.ok(html.includes(rent), `${id} rent`);
+    for (const html of [card, details]) assert.ok(html.includes(`${total}`), `${id} move-in total`);
+    const rows = [...details.matchAll(/<dd>\$([\d,]+)<\/dd>/g)].map(match => Number(match[1].replace(',', '')));
+    assert.equal(rows.length, 3);
+    assert.equal(rows.reduce((sum, value) => sum + value, 0), Number(total.replace(/[$,]/g, '')), `${id} costs add up`);
+  }
+});
+
+test('every gallery photo has small web copies', () => {
+  const sizes = JSON.parse(readFileSync(new URL('../assets/photos/sizes.json', import.meta.url), 'utf8'));
+  for (const city of ['Tampa', 'Clearwater']) {
+    const names = JSON.parse(readFileSync(new URL(`../listings/${city.toLowerCase()}-gallery.json`, import.meta.url), 'utf8'));
+    for (const name of names) {
+      assert.ok(sizes[city][name], name);
+      for (const width of sizes[city][name].widths) {
+        const file = readFileSync(new URL(`../assets/photos/${city.toLowerCase()}/${sizes[city][name].slug}-${width}.webp`, import.meta.url));
+        assert.ok(file.length < 700_000, `${name} at ${width} stays small`);
+      }
+    }
+  }
 });

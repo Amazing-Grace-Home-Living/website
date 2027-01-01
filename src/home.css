@@ -82,9 +82,36 @@ html{scroll-padding-top:90px}
 .hero-actions{justify-content:center}
 
 
-/* Booking status: keep unavailable rooms conspicuous without implying an open application. */
-.booking-status{border-left:3px solid var(--gold);background:#17140e;padding:14px 18px;margin:17px 0;color:var(--fg)!important;font-size:14px;line-height:1.6}
-.booking-status strong{color:var(--gold);font-weight:700}
-.booking-updated{display:block;color:var(--muted);font-size:12px;margin-top:6px}
-.booking-status--hero{max-width:690px;margin:0 auto 20px;text-align:left}
-@media(max-width:500px){.booking-status{padding:12px 14px}}
+/* Availability line: a small status dot, the same on every page. */
+.booking-status{position:relative;margin:17px 0;padding-left:20px;color:var(--fg)!important;font-size:14px;line-height:1.6}
+.booking-status::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%;background:#7fcf95}
+.booking-status strong{font-weight:700}
+.booking-updated{display:block;color:var(--muted);font-size:13px}
+
+/* The four homes sit inside the first screen, each linking to its listing. */
+.hero{gap:clamp(34px,4vw,52px);padding-top:clamp(44px,5.5vw,84px);padding-bottom:clamp(44px,5vw,72px)}
+.hero h1{font-size:clamp(46px,6vw,86px);margin-bottom:22px}
+.hero .lead{margin-bottom:0}.hero-actions{margin-top:28px}
+.hero-homes{width:100%;max-width:1180px;margin-inline:auto}
+.booking-status--hero{width:max-content;max-width:100%;margin:0 auto 16px;font-size:15px}
+.price-strip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:#131210;text-align:left}
+.price-strip li{display:flex}.price-strip li+li{border-left:1px solid var(--rule)}
+.price-strip a{display:grid;align-content:start;gap:3px;width:100%;padding:18px 20px;transition:background .2s ease}
+.price-strip a:hover{background:#1e1a13}
+.strip-place{font-size:15px;font-weight:700}
+.strip-price{font:400 28px/1.15 Georgia,serif;color:var(--gold)}.strip-price small{font:14px Arial,sans-serif;color:var(--muted);margin-left:5px}
+.strip-kind{font-size:14px;color:var(--muted)}
+.photo-index{display:none}
+.featured-copy .price,.largo-homes .price{font-family:Georgia,serif}.price span{font-family:Arial,sans-serif;font-size:14px}
+.featured{padding-bottom:clamp(64px,7vw,100px)}
+.desktop-nav{font-size:14px}.kicker{font-size:12px;letter-spacing:2px}footer,.design-credit{font-size:13px}
+
+.largo-homes{border-top:1px solid var(--rule);padding:clamp(60px,7vw,96px) clamp(22px,7vw,110px)}
+.largo-homes h2{font-size:clamp(37px,4.5vw,62px);line-height:1.13;margin:0}
+.largo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.largo-grid article{background:#131210;border:1px solid var(--rule);padding:clamp(22px,3vw,38px)}
+.largo-grid h3{font:400 clamp(24px,2.2vw,30px)/1.2 Georgia,serif;margin:0}
+.largo-grid p{color:var(--muted);line-height:1.75;margin:0 0 12px}.largo-grid .price{font-size:31px;color:var(--gold);margin:12px 0}
+.largo-grid strong{color:var(--fg)}.largo-grid .text-link{margin-top:10px}
+@media(max-width:900px){.price-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.price-strip li:nth-child(3){border-left:0}.price-strip li:nth-child(n+3){border-top:1px solid var(--rule)}.largo-grid{grid-template-columns:minmax(0,1fr)}.featured{gap:28px}}
+@media(max-width:500px){.price-strip a{padding:14px}.strip-price{font-size:24px}.hero-actions{gap:14px}}
