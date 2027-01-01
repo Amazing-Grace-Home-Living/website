@@ -1,4 +1,5 @@
 import dotenv from 'dotenv';
+import { createHash } from 'node:crypto';
 import { mkdir, cp, rm, readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, dirname, basename } from 'node:path';
 import { robotsTxt, sitemapXml } from './site-metadata.mjs';
@@ -92,3 +93,29 @@ async function configureAnalytics(directory) {
   } catch (err) {}
 }
 await configureAnalytics(output);
+
+// Browsers and the CDN keep stylesheets for hours. Naming each version in the
+// address makes a new page load the styles and scripts it was built with.
+const versions = new Map();
+async function versionOf(path) {
+  if (!versions.has(path)) {
+    const hash = await readFile(resolve(output, `.${path}`))
+      .then(content => createHash('sha256').update(content).digest('hex').slice(0, 10), () => null);
+    versions.set(path, hash);
+  }
+  return versions.get(path);
+}
+async function versionAssets(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const path = resolve(directory, entry.name);
+    if (entry.isDirectory()) { await versionAssets(path); continue; }
+    if (!entry.name.endsWith('.html')) continue;
+    const html = await readFile(path, 'utf8');
+    // Every stylesheet, plus the page scripts that no other module imports.
+    const pattern = /(<link\b[^>]*?\bhref="|<script\b[^>]*?\bsrc=")(\/(?:[\w./-]+\.css|src\/[\w-]+\.js|listings\/[\w-]+\.js))(?=")/g;
+    for (const [, , asset] of html.matchAll(pattern)) await versionOf(asset);
+    const next = html.replace(pattern, (match, start, asset) => versions.get(asset) ? `${start}${asset}?v=${versions.get(asset)}` : match);
+    if (next !== html) await writeFile(path, next);
+  }
+}
+await versionAssets(output);
