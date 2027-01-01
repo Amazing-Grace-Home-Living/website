@@ -185,8 +185,13 @@ test('mobile room listings show current vacancies without an application link', 
   await page.goto('/');
   await expect(page.locator('.hero .booking-status')).toContainText('Three rooms and a house available now.');
   await expect(page.locator('#clearwater-featured .booking-status')).toContainText('Room available now.');
-  await page.getByRole('link', { name: /Explore rooms & booking status/ }).click();
+  await page.getByRole('link', { name: /Explore rooms & photos/ }).click();
   await expect(page).toHaveURL(/listings/);
+  await expect(page.locator('.home-card')).toHaveCount(4);
+  const tampaPhotos = page.locator('#tampa .gallery-photo:visible');
+  await expect(tampaPhotos).toHaveCount(5);
+  await page.getByRole('button', { name: 'Show all 16 photos' }).click();
+  await expect(tampaPhotos).toHaveCount(16);
   await expect(page.locator('#largo .subtitle')).toContainText('House for rent');
   await expect(page.locator('#largo-1142 .subtitle')).toContainText('Room for rent');
   await expect(page.locator('#largo-1142')).toContainText('$1,503 to move in');

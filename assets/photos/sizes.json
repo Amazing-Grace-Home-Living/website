@@ -1,0 +1,226 @@
+{
+ "Tampa": {
+  "20240113_202230.jpg": {
+   "slug": "20240113-202230",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    739
+   ]
+  },
+  "20240113_202348.jpg": {
+   "slug": "20240113-202348",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    739
+   ]
+  },
+  "Backyard BBQ.jpg": {
+   "slug": "backyard-bbq",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    900
+   ]
+  },
+  "Bathroom.jpg": {
+   "slug": "bathroom",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    720
+   ]
+  },
+  "Bedroom.webp": {
+   "slug": "bedroom",
+   "widths": [
+    480,
+    960,
+    1536
+   ],
+   "ratio": [
+    1536,
+    1024
+   ]
+  },
+  "Dining.jpg": {
+   "slug": "dining",
+   "widths": [
+    480,
+    836
+   ],
+   "ratio": [
+    836,
+    627
+   ]
+  },
+  "Fenced Backyard.jpg": {
+   "slug": "fenced-backyard",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    900
+   ]
+  },
+  "Free Street Parking.jpg": {
+   "slug": "free-street-parking",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    900
+   ]
+  },
+  "Front door.jpg": {
+   "slug": "front-door",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    739
+   ]
+  },
+  "IMG_20241117_143634072_HDR.jpg": {
+   "slug": "img-20241117-143634072-hdr",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    900
+   ]
+  },
+  "IMG_20241117_143636939_HDR.jpg": {
+   "slug": "img-20241117-143636939-hdr",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    900
+   ]
+  },
+  "IMG_20241117_143648902.jpg": {
+   "slug": "img-20241117-143648902",
+   "widths": [
+    480,
+    960,
+    1600
+   ],
+   "ratio": [
+    1600,
+    236
+   ]
+  },
+  "IMG_5962.jpg": {
+   "slug": "img-5962",
+   "widths": [
+    480,
+    836
+   ],
+   "ratio": [
+    836,
+    627
+   ]
+  },
+  "IMG_5963.jpg": {
+   "slug": "img-5963",
+   "widths": [
+    480,
+    836
+   ],
+   "ratio": [
+    836,
+    627
+   ]
+  },
+  "IMG_5972.jpg": {
+   "slug": "img-5972",
+   "widths": [
+    480,
+    836
+   ],
+   "ratio": [
+    836,
+    627
+   ]
+  },
+  "Living Room.jpg": {
+   "slug": "living-room",
+   "widths": [
+    480,
+    836
+   ],
+   "ratio": [
+    836,
+    627
+   ]
+  }
+ },
+ "Clearwater": {
+  "Kitchen.jpg": {
+   "slug": "kitchen",
+   "widths": [
+    480,
+    942
+   ],
+   "ratio": [
+    942,
+    1252
+   ]
+  },
+  "Room.jpg": {
+   "slug": "room",
+   "widths": [
+    480,
+    942
+   ],
+   "ratio": [
+    942,
+    703
+   ]
+  },
+  "bathroom.jpg": {
+   "slug": "bathroom",
+   "widths": [
+    480,
+    942
+   ],
+   "ratio": [
+    942,
+    1252
+   ]
+  }
+ }
+}

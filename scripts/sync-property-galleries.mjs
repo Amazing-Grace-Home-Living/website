@@ -32,6 +32,11 @@ const photoAlts = {
   },
 };
 
+// Small WebP copies of each gallery photo, made from the originals.
+const photoSizes = JSON.parse(await readFile('assets/photos/sizes.json', 'utf8'));
+// The first photos form the layout; the rest open with the "Show all" button.
+const LEAD_PHOTOS = 5;
+
 let html = await readFile('dist/listings/index.html', 'utf8');
 for (const { city, address } of properties) {
   // The curated manifests are the authoritative photo lists and display order.
@@ -52,12 +57,19 @@ for (const { city, address } of properties) {
   const items = names.map((name, i) => {
     const src = `/assets/${city}/` + encodeURIComponent(name);
     const alt = photoAlts[city]?.[name] ? `${address}, ${city}: ${photoAlts[city][name]}` : `${address} property photo ${i + 1}`;
-    return `<a href="${src}" class="gallery-photo" data-photo="${i}" aria-label="Open ${city} property photo ${i + 1} of ${names.length}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"><span>${String(i + 1).padStart(2, '0')}</span></a>`;
+    const size = photoSizes[city]?.[name];
+    if (!size) throw new Error(`Missing web sizes for ${city} gallery image: ${name}`);
+    const file = width => `/assets/photos/${city.toLowerCase()}/${size.slug}-${width}.webp`;
+    const srcset = size.widths.map(width => `${file(width)} ${width}w`).join(', ');
+    const sizes = i === 0 ? '(max-width:760px) 92vw, 560px' : '(max-width:760px) 45vw, 280px';
+    const extra = i >= LEAD_PHOTOS ? ' gallery-photo--extra' : '';
+    return `<a href="${file(size.widths.at(-1))}" class="gallery-photo${extra}" data-photo="${i}" aria-label="Open ${city} property photo ${i + 1} of ${names.length}"><img src="${src}" srcset="${srcset}" sizes="${sizes}" alt="${alt}" loading="lazy" decoding="async"></a>`;
   }).join('');
   const start = `<!-- ${city.toUpperCase()}_SECTION_START -->`, end = `<!-- ${city.toUpperCase()}_SECTION_END -->`;
   if (!html.includes(start) || !html.includes(end)) throw new Error(`${city} gallery markers missing`);
   const id = city === 'Clearwater' ? ' id="clearwater-gallery"' : '';
-  const section = `<section class="gallery-section"${id} data-city="${city}" aria-label="${city} property gallery"><div class="gallery-title"><h3>A look around the property</h3><span>${names.length} photos &#183; Select to enlarge</span></div><p class="photo-note">Property photos may show furnishings. The room is offered unfurnished.</p><div class="gallery">${items}</div></section>`;
+  const more = names.length > LEAD_PHOTOS ? `<button type="button" class="gallery-more" data-gallery-more hidden>Show all ${names.length} photos</button>` : '';
+  const section = `<section class="gallery-section"${id} data-city="${city}" aria-label="${city} property gallery"><div class="gallery gallery--${Math.min(names.length, LEAD_PHOTOS)}">${items}</div><div class="gallery-title"><h3>${names.length} photos</h3>${more}<p class="photo-note">Photos may show furnishings. The room is offered unfurnished.</p></div></section>`;
   html = html.slice(0, html.indexOf(start) + start.length) + section + html.slice(html.indexOf(end));
   await writeFile(`dist/listings/${city.toLowerCase()}-gallery.json`, JSON.stringify(names, null, 2) + String.fromCharCode(10));
   console.log(`Updated ${city} gallery from curated manifest: ${names.length} photos`);
